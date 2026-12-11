@@ -3,499 +3,592 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#173f31">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Petrópolis">
   <title>Petrópolis · Sábado 12/12</title>
   <meta name="description" content="Roteiro de um dia em Petrópolis no sábado, 12/12, das 11h às 20h: museus, Natal, feiras e restaurantes.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f7f3ec;
+      --bg: #f2f2f7;
       --card: #ffffff;
-      --ink: #1f2a24;
-      --muted: #5d6b63;
-      --line: #e4ddd0;
-      --green: #1f5c45;
-      --green-soft: #e3efe8;
-      --red: #b3362b;
-      --red-soft: #f8e4e1;
-      --gold: #c79a3b;
-      --radius: 16px;
+      --card-2: #f7f7fa;
+      --ink: #1c1c1e;
+      --muted: #6e6e73;
+      --faint: #aeaeb2;
+      --sep: rgba(60, 60, 67, .13);
+      --fill: rgba(118, 118, 128, .12);
+      --accent: #0d5c46;
+      --accent-ink: #ffffff;
+      --accent-soft: rgba(13, 92, 70, .10);
+      --red: #c23a2c;
+      --red-soft: rgba(194, 58, 44, .10);
+      --gold: #9a6b0c;
+      --gold-soft: rgba(201, 145, 30, .14);
+      --blue: #0a6cff;
+      --bar: rgba(242, 242, 247, .78);
+      --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.06);
+      --r-lg: 22px;
+      --r-md: 16px;
+      --r-sm: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
     }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --card-2: #2c2c2e;
+        --ink: #f5f5f7;
+        --muted: #98989f;
+        --faint: #636366;
+        --sep: rgba(84, 84, 88, .55);
+        --fill: rgba(118, 118, 128, .24);
+        --accent: #34c78f;
+        --accent-ink: #00140d;
+        --accent-soft: rgba(52, 199, 143, .16);
+        --red: #ff6b5b;
+        --red-soft: rgba(255, 107, 91, .16);
+        --gold: #f2c04d;
+        --gold-soft: rgba(242, 192, 77, .16);
+        --blue: #4c9bff;
+        --bar: rgba(22, 22, 24, .72);
+        --shadow: 0 0 0 1px rgba(255,255,255,.04);
+      }
+    }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 64px; }
     body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font); font-size: 16px; line-height: 1.45;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden; overflow-wrap: anywhere;
+      -webkit-tap-highlight-color: transparent;
     }
-    a { color: var(--green); }
-    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.2; margin: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); }
+    img, iframe { max-width: 100%; }
+    b { font-weight: 600; }
 
-    /* Cabeçalho */
-    .hero {
-      background: linear-gradient(160deg, #173f31 0%, #1f5c45 55%, #2b7458 100%);
-      color: #fff;
-      padding: 56px 20px 72px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
+    /* Barra de navegação (vidro fosco) */
+    .navbar {
+      position: sticky; top: 0; z-index: 20;
+      padding: calc(env(safe-area-inset-top) + 10px) 20px 10px;
+      background: var(--bar);
+      -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: .5px solid transparent;
+      transition: border-color .2s;
     }
-    .hero::after {
-      content: "✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦";
-      position: absolute; left: 0; right: 0; bottom: 14px;
-      color: rgba(255,255,255,.25); letter-spacing: .6em; font-size: 12px;
-    }
-    .hero .eyebrow {
-      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em;
-      text-transform: uppercase; background: rgba(255,255,255,.14);
-      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
-    }
-    .hero h1 { font-size: clamp(34px, 8vw, 56px); }
-    .hero p { margin: 12px auto 0; max-width: 520px; color: rgba(255,255,255,.85); }
-    .hero nav { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .hero nav a {
-      color: #fff; text-decoration: none; font-weight: 500; font-size: 15px;
-      border: 1px solid rgba(255,255,255,.4); padding: 9px 16px; border-radius: 999px;
-    }
-    .hero nav a:hover { background: rgba(255,255,255,.12); }
+    .navbar.scrolled { border-bottom-color: var(--sep); }
+    .navbar-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; min-height: 28px; }
+    .navbar .small-title { font-weight: 600; font-size: 17px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+    .navbar.scrolled .small-title { opacity: 1; transform: none; }
+    .navbar .date { font-size: 15px; color: var(--muted); }
 
-    main { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+    main { max-width: 680px; margin: 0 auto; padding: 0 16px calc(110px + env(safe-area-inset-bottom)); }
 
-    /* Aviso de chuva */
-    .rain {
-      margin: -36px 0 36px; position: relative; z-index: 1;
-      background: var(--card); border-radius: var(--radius);
-      border-left: 6px solid #3d6fb6;
-      padding: 16px 20px; display: flex; gap: 14px; align-items: center;
-      box-shadow: 0 8px 24px rgba(31,42,36,.10);
+    /* Título grande */
+    .large { padding: 4px 4px 14px; }
+    .large .eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+    .large h1 { font-size: 40px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin-top: 2px; }
+    .large p { margin: 6px 0 0; color: var(--muted); font-size: 17px; }
+
+    /* Cartão de resumo */
+    .summary {
+      border-radius: var(--r-lg); padding: 18px; color: #fff;
+      background:
+        radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.18), transparent 55%),
+        linear-gradient(150deg, #0b3d2f 0%, #0d5c46 55%, #1b7a5d 100%);
+      box-shadow: 0 10px 30px rgba(13,92,70,.28);
     }
-    .rain .icon { font-size: 30px; }
-    .rain strong { display: block; font-size: 17px; }
-    .rain span { color: var(--muted); font-size: 15px; }
+    .summary .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; background: rgba(255,255,255,.16); padding: 5px 11px; border-radius: 999px; }
+    .summary .status:empty { display: none; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+    .stat { background: rgba(255,255,255,.12); border-radius: var(--r-sm); padding: 10px 10px 9px; }
+    .stat b { display: block; font-size: 20px; font-weight: 700; font-family: var(--font-display); letter-spacing: -.01em; }
+    .stat span { font-size: 12px; opacity: .85; }
+    .rain { display: flex; gap: 10px; align-items: center; margin-top: 12px; font-size: 15px; background: rgba(0,0,0,.16); border-radius: var(--r-sm); padding: 10px 12px; }
+    .rain .i { font-size: 20px; }
 
-    section { margin-top: 44px; }
-    .section-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
-    .section-title h2 { font-size: 28px; }
-    .section-title small { color: var(--muted); }
+    /* Controle segmentado */
+    .segmented {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px;
+      background: var(--fill); border-radius: 10px; margin: 18px 0 6px;
+    }
+    .segmented a {
+      text-align: center; padding: 8px 0; border-radius: 8px; font-size: 14px; font-weight: 600;
+      color: var(--ink); min-height: 36px; display: flex; align-items: center; justify-content: center;
+    }
+    .segmented a.on { background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+    /* Seções */
+    section { margin-top: 22px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; margin-bottom: 4px; }
+    .section-head h2 { font-size: 24px; font-weight: 700; letter-spacing: -.01em; }
+    .section-head small { color: var(--muted); font-size: 15px; }
+    .section-note { color: var(--muted); font-size: 13px; padding: 0 4px; margin: 0 0 14px; }
 
     /* Linha do tempo */
-    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; position: relative; }
     .timeline::before {
-      content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px;
-      width: 2px; background: var(--line);
+      content: ""; position: absolute; left: 6px; top: 22px; bottom: 30px; width: 2px;
+      background: repeating-linear-gradient(to bottom, var(--faint) 0 4px, transparent 4px 9px);
+      opacity: .7;
     }
-    .stop { position: relative; padding-left: 46px; margin-bottom: 18px; }
+    .stop { position: relative; }
     .stop::before {
-      content: ""; position: absolute; left: 8px; top: 20px;
-      width: 16px; height: 16px; border-radius: 50%;
-      background: var(--card); border: 3px solid var(--green);
+      content: ""; position: absolute; left: -21px; top: 26px; width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2.5px solid var(--accent);
     }
     .stop.meal::before { border-color: var(--red); }
     .stop.xmas::before { border-color: var(--gold); }
-    .stop.end::before { background: var(--green); }
-    .stop .box {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 16px 18px;
+    .stop.end::before { background: var(--accent); }
+    .stop.past { opacity: .55; }
+    .stop.now::before { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+
+    .card {
+      background: var(--card); border-radius: var(--r-lg); padding: 14px; box-shadow: var(--shadow);
     }
-    .time {
-      display: inline-block; font-size: 13px; font-weight: 600;
-      color: var(--green); background: var(--green-soft);
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
-      font-variant-numeric: tabular-nums;
+    .stop.now .card { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+    .stop-head { display: flex; gap: 12px; align-items: center; }
+    .tile {
+      flex: none; width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
+      font-size: 24px; background: var(--accent-soft);
     }
-    .meal .time { color: var(--red); background: var(--red-soft); }
-    .xmas .time { color: #8a6514; background: #f6ecd5; }
-    .stop h3 { font-size: 20px; }
-    .stop ul { margin: 8px 0 0; padding-left: 20px; }
-    .stop li { margin: 3px 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .tag {
-      font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 8px;
-      background: #f1ede5; color: var(--ink);
+    .meal .tile { background: var(--red-soft); }
+    .xmas .tile { background: var(--gold-soft); }
+    .stop-title { flex: 1; min-width: 0; }
+    .time { font-size: 13px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .meal .time { color: var(--red); }
+    .xmas .time { color: var(--gold); }
+    .stop h3 { font-size: 17px; font-weight: 600; line-height: 1.25; margin-top: 1px; letter-spacing: -.01em; }
+    .badge {
+      flex: none; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: var(--accent); color: var(--accent-ink);
     }
-    .tag.free { background: var(--green-soft); color: var(--green); }
-    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 14px; font-weight: 500; text-decoration: none;
-      padding: 7px 12px; border-radius: 10px;
-      border: 1px solid var(--line); color: var(--ink); background: #fbfaf7;
+    .badge.next { background: var(--fill); color: var(--ink); }
+    .notes { margin: 10px 0 0; padding: 0 0 0 18px; color: var(--ink); font-size: 15px; }
+    .notes li { margin: 3px 0; }
+    .notes li::marker { color: var(--faint); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { font-size: 13px; font-weight: 500; padding: 5px 10px; border-radius: 999px; background: var(--fill); }
+    .chip.ok { background: var(--accent-soft); color: var(--accent); }
+    .chip.warn { background: var(--gold-soft); color: var(--gold); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 40px; max-width: 100%;
+      padding: 9px 14px; border-radius: 999px; background: var(--fill); color: var(--ink);
+      font-size: 14px; font-weight: 600; transition: transform .12s, opacity .12s;
     }
-    .btn:hover { border-color: var(--green); color: var(--green); }
-    .gap-note {
-      margin: 0 0 18px 46px; color: var(--muted); font-size: 14px; font-style: italic;
+    .pill:active, .leg-row:active, .segmented a:active, .tab:active { transform: scale(.97); opacity: .8; }
+    .pill.primary { background: var(--accent); color: var(--accent-ink); }
+    .pill.ig { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); color: #fff; }
+
+    /* Trajetos */
+    .leg { position: relative; margin: 8px 0; padding-left: 10px; }
+    .leg::before {
+      content: "🚶"; position: absolute; left: -29px; top: 10px; width: 24px; height: 24px;
+      display: grid; place-items: center; font-size: 13px; background: var(--bg); border-radius: 50%;
     }
+    .leg-card { border-radius: var(--r-md); background: var(--card-2); border: .5px solid var(--sep); padding: 4px 12px 10px; font-size: 14px; }
+    .leg-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; color: var(--ink);
+      min-height: 40px; padding: 6px 0; border-bottom: .5px solid var(--sep);
+    }
+    .leg-row:last-of-type { border-bottom: 0; }
+    .leg-label { font-weight: 600; min-width: 72px; }
+    .leg-walk b { font-weight: 700; }
+    .leg-car { color: var(--muted); }
+    .leg-go { margin-left: auto; color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; gap: 2px; }
+    .chev { font-size: 20px; line-height: 1; transform: translateY(-1px); }
+    .leg-via { color: var(--muted); font-size: 13px; margin: -2px 0 4px; }
+    .leg-tip { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .leg-tip b { color: var(--accent); }
+    .free { margin: 8px 0; padding-left: 10px; }
+    .free span { display: inline-block; font-size: 14px; color: var(--muted); background: var(--fill); padding: 7px 12px; border-radius: 999px; }
 
     /* Restaurantes */
-    .restaurants { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .rest {
-      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .rest .photo {
-      aspect-ratio: 4 / 3; background: #ece6da; position: relative; overflow: hidden;
-    }
+    .restaurants { display: grid; gap: 16px; }
+    .rest { background: var(--card); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow); scroll-margin-top: 70px; }
+    .rest .photo { aspect-ratio: 4 / 3; background: var(--fill); position: relative; overflow: hidden; }
     .rest .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .rest .photo .credit {
-      position: absolute; right: 8px; bottom: 8px; font-size: 11px;
-      background: rgba(0,0,0,.55); color: #fff; padding: 2px 8px; border-radius: 6px;
-      text-decoration: none;
+      position: absolute; right: 10px; bottom: 10px; font-size: 11px; font-weight: 600; color: #fff;
+      background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      padding: 4px 9px; border-radius: 999px;
     }
+    .rest .photo.embed { aspect-ratio: auto; min-height: 280px; background: #fff; }
+    .rest .photo .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; max-width: 100% !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+    .rest .photo iframe { min-width: 0 !important; width: 100% !important; }
     .placeholder {
-      width: 100%; height: 100%; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; gap: 8px; text-align: center;
-      color: #fff; padding: 16px; text-decoration: none;
+      width: 100%; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; color: #fff; padding: 16px; text-align: center;
     }
-    .placeholder .mono { font-family: "Fraunces", Georgia, serif; font-size: 52px; line-height: 1; }
-    .placeholder .hint { font-size: 13px; opacity: .9; }
+    .placeholder .mono { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 1; }
+    .placeholder .hint { font-size: 14px; opacity: .9; }
     .img-failed img, .img-failed .credit { display: none; }
     .img-failed { background: linear-gradient(140deg, #5a3b2e, #a07a4f); }
     .ph-dangelo { background: linear-gradient(140deg, #8c3a2b, #c4673f); }
     .ph-giulietta { background: linear-gradient(140deg, #2f4a3a, #6b8f5e); }
-    .rest .photo .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; border: 0 !important; border-radius: 0 !important; }
-    .rest .photo.embed { aspect-ratio: auto; min-height: 260px; }
-    .rest .photo.embed .placeholder { min-height: 260px; }
-    .rest .src { font-size: 12px; color: var(--muted); }
-    .rest .src a { color: inherit; }
-    .rest .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .rest .when { font-size: 13px; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: .04em; }
-    .rest h3 { font-size: 21px; }
-    .price { font-weight: 600; color: var(--gold); letter-spacing: .05em; }
-    .rest p { margin: 0; color: var(--muted); font-size: 15px; }
-    .rest .links { margin-top: auto; padding-top: 10px; }
-    .btn.ig {
-      background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
-      color: #fff; border: none;
-    }
-    .btn.ig:hover { color: #fff; opacity: .92; }
-
-    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
-
-    /* Trajetos entre as paradas */
-    .legs-note { margin: -8px 0 18px; color: var(--muted); font-size: 14px; }
-    .leg { position: relative; padding-left: 46px; margin: -6px 0 12px; }
-    .leg::before {
-      content: "↓"; position: absolute; left: 6px; top: 8px;
-      width: 20px; text-align: center; font-size: 14px; color: var(--muted);
-      background: var(--bg); line-height: 1.4;
-    }
-    .leg-box {
-      border: 1px dashed #cfc6b5; border-radius: 12px; background: #fbfaf7;
-      padding: 10px 14px; font-size: 14px;
-    }
-    .leg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-    .leg-row + .leg-via + .leg-row, .leg-row + .leg-row { margin-top: 8px; }
-    .leg-label { font-weight: 600; min-width: 74px; }
-    .leg-car { color: var(--muted); }
-    .leg-link {
-      margin-left: auto; font-weight: 500; text-decoration: none;
-      display: inline-flex; align-items: center; min-height: 32px;
-    }
-    .leg-via { color: var(--muted); font-size: 13px; }
-    .leg-tip { margin-top: 6px; }
+    .rest .body { padding: 16px; }
+    .rest .kicker { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .rest .when { font-size: 12px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .05em; }
+    .price { font-weight: 700; color: var(--gold); letter-spacing: .04em; font-size: 14px; }
+    .rest h3 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; margin-top: 4px; }
+    .rest p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+    .rest .src { display: block; margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .rest .src a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .rest .actions { margin-top: 14px; }
 
     /* Cardápios */
-    .menu { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
-    .menu h4 { margin: 0 0 8px; font-size: 15px; font-family: inherit; }
-    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
-    .menu-grid:empty { display: none; }
-    .menu-grid a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 4; background: #ece6da; }
-    .menu-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .menu-empty { font-size: 14px; color: var(--muted); margin: 0 0 8px !important; }
-    .menu .btn { margin-top: 4px; }
-
-    /* Celular (Android e iPhone) */
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body { overflow-x: hidden; overflow-wrap: anywhere; }
-    img, iframe { max-width: 100%; }
-    .rest .photo iframe { min-width: 0 !important; width: 100% !important; }
-    .btn { max-width: 100%; }
-    a, button, summary { -webkit-tap-highlight-color: rgba(31,92,69,.15); }
-
-    @media (max-width: 600px) {
-      .restaurants { grid-template-columns: 1fr; }
-      .btn { min-height: 44px; padding: 10px 14px; font-size: 15px; }
-      .hero nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; }
-      .leg-link { min-height: 44px; }
-      .section-title h2 { font-size: 25px; }
-      .stop h3 { font-size: 19px; }
-      .rain { padding: 14px 16px; }
+    .menu { margin-top: 14px; padding-top: 12px; border-top: .5px solid var(--sep); }
+    .row-head { display: flex; justify-content: space-between; align-items: baseline; }
+    .menu h4 { font-size: 15px; font-weight: 600; }
+    .menu-count { font-size: 13px; color: var(--muted); }
+    .menu-strip {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 10px -16px 0; padding: 0 16px 4px;
+      scrollbar-width: none;
     }
-
-    @media (max-width: 480px) {
-      .hero { padding: 44px 16px 64px; }
-      .stop, .leg { padding-left: 40px; }
-      .leg::before { left: 6px; }
-      .gap-note { margin-left: 40px; }
-      .stop .box { padding: 14px 15px; }
-      .leg-box { padding: 10px 12px; }
-      .leg-link { margin-left: 0; }
-      .links { gap: 6px; }
+    .menu-strip::-webkit-scrollbar { display: none; }
+    .menu-strip:empty { display: none; }
+    .menu-strip a {
+      flex: none; width: 46%; max-width: 180px; aspect-ratio: 3 / 4; border-radius: var(--r-sm); overflow: hidden;
+      scroll-snap-align: start; background: var(--fill); border: .5px solid var(--sep);
     }
+    .menu-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .menu-empty { font-size: 14px !important; margin: 6px 0 0 !important; }
+    .menu .pill { margin-top: 10px; }
 
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 28px 16px 0; }
+
+    /* Barra de abas (embaixo) */
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--bar);
+      -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+      border-top: .5px solid var(--sep);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      display: flex; justify-content: center;
+    }
+    .tabbar-inner { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 420px; }
+    .tab {
+      display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center;
+      font-size: 11px; font-weight: 600; color: var(--muted); border: 0; background: none; font-family: inherit; cursor: pointer;
+    }
+    .tab .ico { font-size: 21px; line-height: 1; filter: grayscale(1); opacity: .75; }
+    .tab.on { color: var(--accent); }
+    .tab.on .ico { filter: none; opacity: 1; }
+
+    @media (min-width: 760px) {
+      .large h1 { font-size: 48px; }
+      .restaurants { grid-template-columns: 1fr 1fr; }
+      .rest:last-child { grid-column: 1 / -1; }
+      .tabbar { left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); border: .5px solid var(--sep); border-radius: 999px; padding: 4px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+      .tabbar-inner { width: 360px; }
+    }
     @media (max-width: 360px) {
-      main { padding: 0 10px 56px; }
-      .stop, .leg { padding-left: 34px; }
-      .timeline::before { left: 12px; }
-      .stop::before { left: 5px; }
-      .leg::before { left: 3px; }
-      .gap-note { margin-left: 34px; }
+      main { padding-left: 12px; padding-right: 12px; }
+      .large h1 { font-size: 34px; }
+      .stats b { font-size: 17px; }
+      .tile { width: 42px; height: 42px; font-size: 21px; }
+      .leg-label { min-width: 0; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-<header class="hero">
-  <span class="eyebrow">🎄 Bate-volta de Natal</span>
-  <h1>Petrópolis</h1>
-  <p>Sábado, 12 de dezembro · das 11h às 20h</p>
-  <nav>
-    <a href="#roteiro">Roteiro</a>
-    <a href="#restaurantes">Restaurantes</a>
-  </nav>
+<header class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <span class="small-title">Petrópolis</span>
+    <span class="date">Sáb, 12 dez</span>
+  </div>
 </header>
 
 <main>
 
-  <div class="rain" role="note">
-    <div class="icon" aria-hidden="true">☔</div>
-    <div>
-      <strong>Previsão de chuva: levar guarda-chuva!</strong>
-    </div>
+  <div class="large" id="topo">
+    <span class="eyebrow">🎄 Bate-volta de Natal</span>
+    <h1>Petrópolis</h1>
+    <p>Sábado, 12 de dezembro · das 11h às 20h</p>
   </div>
 
+  <div class="summary">
+    <span class="status" id="status"></span>
+    <div class="stats">
+      <div class="stat"><b>11</b><span>paradas</span></div>
+      <div class="stat"><b>~4,4 km</b><span>a pé no dia</span></div>
+      <div class="stat"><b>3</b><span>restaurantes</span></div>
+    </div>
+    <div class="rain" role="note"><span class="i" aria-hidden="true">☔</span><span><b>Previsão de chuva:</b> levar guarda-chuva!</span></div>
+  </div>
+
+  <nav class="segmented" aria-label="Seções">
+    <a href="#roteiro" class="on" data-sec="roteiro">Roteiro</a>
+    <a href="#restaurantes" data-sec="restaurantes">Restaurantes</a>
+  </nav>
+
   <section id="roteiro">
-    <div class="section-title">
+    <div class="section-head">
       <h2>Roteiro</h2>
       <small>11 paradas</small>
     </div>
-    <p class="legs-note">🚶 Entre as paradas está o trajeto, com distância e tempo a pé e de carro. Todos os trechos são planos. Tempos do Google Maps, consultados em 11/12; no sábado o trânsito pode estar mais lento.</p>
+    <p class="section-note">Entre as paradas está o trajeto, com distância e tempo a pé e de carro. Toque num trajeto para abrir no Google Maps. Todos os trechos são planos. Tempos do Google Maps, consultados em 11/12; no sábado o trânsito pode estar mais lento.</p>
 
     <ol class="timeline">
 
-      <li class="stop">
-        <div class="box">
-          <span class="time">11:00 – 11:45</span>
-          <h3>Catedral São Pedro de Alcântara</h3>
-          <ul>
-            <li>Mausoléu da família real (só tem escravocrata morto)</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60+-+Centro%2C+Petr%C3%B3polis+-+RJ%2C+25685-300" target="_blank" rel="noopener">📍 R. São Pedro de Alcântara, 60 – Centro</a>
+      <li class="stop " data-start="11:00" data-end="11:45">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">⛪</div>
+            <div class="stop-title">
+              <span class="time">11:00 – 11:45</span>
+              <h3>Catedral São Pedro de Alcântara</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <ul class="notes"><li>Mausoléu da família real (só tem escravocrata morto)</li></ul>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60+-+Centro%2C+Petr%C3%B3polis+-+RJ%2C+25685-300" target="_blank" rel="noopener">📍 R. São Pedro de Alcântara, 60 – Centro</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-walk">🚶 <strong>8 min</strong> · 550 m</span><span class="leg-car">🚗 4 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>8 min</b> · 550 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 4 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela R. Raul de Leoni e R. da Imperatriz</div>
-          <div class="leg-tip"><strong>Melhor a pé.</strong> É perto e plano.</div>
+          <div class="leg-tip"><b>Melhor a pé.</b> É perto e plano.</div>
         </div>
       </li>
 
-      <li class="stop">
-        <div class="box">
-          <span class="time">11:50 – 13:15</span>
-          <h3>Museu Imperial</h3>
-          <div class="tags">
-            <span class="tag">R$10 · dinheiro ou PIX</span>
-            <span class="tag">Comprar ingresso do Som e Luz</span>
+      <li class="stop " data-start="11:50" data-end="13:15">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">🏛️</div>
+            <div class="stop-title">
+              <span class="time">11:50 – 13:15</span>
+              <h3>Museu Imperial</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
-          <ul>
-            <li>Talvez não dê tempo de ver o espetáculo “Som e Luz”</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="https://museuimperial.museus.gov.br/organize-sua-visita/" target="_blank" rel="noopener">🎟️ Bilheteria</a>
-            <a class="btn" href="https://museuimperial.museus.gov.br/museu-imperial-retoma-espetaculo-som-e-luz-no-dia-5-de-novembro/" target="_blank" rel="noopener">✨ Espetáculo Som e Luz</a>
-          </div>
+          <div class="chips"><span class="chip">R$10 · dinheiro ou PIX</span><span class="chip warn">Comprar ingresso do Som e Luz</span></div>
+          <ul class="notes"><li>Talvez não dê tempo de ver o espetáculo “Som e Luz”</li></ul>
+          <div class="actions"><a class="pill" href="https://museuimperial.museus.gov.br/organize-sua-visita/" target="_blank" rel="noopener">🎟️ Bilheteria</a><a class="pill" href="https://museuimperial.museus.gov.br/museu-imperial-retoma-espetaculo-som-e-luz-no-dia-5-de-novembro/" target="_blank" rel="noopener">✨ Espetáculo Som e Luz</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-label">Ton</span><span class="leg-walk">🚶 <strong>2 min</strong> · 140 m</span><span class="leg-car">🚗 1 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-label">Ton</span><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>2 min</b> · 140 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 1 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">fica na mesma rua, R. da Imperatriz</div>
-          <div class="leg-row"><span class="leg-label">D’Angelo</span><span class="leg-walk">🚶 <strong>4 min</strong> · 240 m</span><span class="leg-car">🚗 2 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-label">D’Angelo</span><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>4 min</b> · 240 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 2 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela R. da Imperatriz e a ponte</div>
-          <div class="leg-tip"><strong>Melhor a pé</strong> para qualquer um dos dois.</div>
+          <div class="leg-tip"><b>Melhor a pé</b> para qualquer um dos dois.</div>
         </div>
       </li>
 
-      <li class="stop meal">
-        <div class="box">
-          <span class="time">13:20 – 14:30</span>
-          <h3>Almoço: Restaurante do Ton ou Casa D’Angelo</h3>
-          <ul>
-            <li><strong>Restaurante do Ton</strong>: $$$$$$ · lugar instagramável</li>
-            <li><strong>Casa D’Angelo</strong>: $$$ · mais em conta</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="#restaurantes">🍽️ Ver os restaurantes</a>
+      <li class="stop meal" data-start="13:20" data-end="14:30">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">🍽️</div>
+            <div class="stop-title">
+              <span class="time">13:20 – 14:30</span>
+              <h3>Almoço: Restaurante do Ton ou Casa D’Angelo</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <ul class="notes"><li><b>Restaurante do Ton</b>: $$$$$$ · lugar instagramável</li><li><b>Casa D’Angelo</b>: $$$ · mais em conta</li></ul>
+          <div class="actions"><a class="pill" href="#restaurantes">Ver os restaurantes</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-label">do Ton</span><span class="leg-walk">🚶 <strong>14 min</strong> · 1,0 km</span><span class="leg-car">🚗 4 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-label">do Ton</span><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>14 min</b> · 1,0 km</span><span class="leg-car"><span aria-hidden="true">🚗</span> 4 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela própria Av. Koeler</div>
-          <div class="leg-row"><span class="leg-label">do D’Angelo</span><span class="leg-walk">🚶 <strong>12 min</strong> · 850 m</span><span class="leg-car">🚗 5 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-label">do D’Angelo</span><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>12 min</b> · 850 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 5 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela Rua do Imperador</div>
-          <div class="leg-tip"><strong>Melhor a pé.</strong> Saindo do Ton, a caminhada já é o passeio pela Av. Koeler.</div>
+          <div class="leg-tip"><b>Melhor a pé.</b> Saindo do Ton, a caminhada já é o passeio pela Av. Koeler.</div>
         </div>
       </li>
 
-      <li class="stop">
-        <div class="box">
-          <span class="time">14:30 – 14:50</span>
-          <h3>Av. Koeler + Feira Errejota</h3>
-          <div class="tags"><span class="tag">Praça da Liberdade</span></div>
-          <ul>
-            <li>Feirinha de rua na praça com produtos para turista, principalmente roupas</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/feiraerrejota/" target="_blank" rel="noopener">📷 @feiraerrejota</a>
+      <li class="stop " data-start="14:30" data-end="14:50">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">🛍️</div>
+            <div class="stop-title">
+              <span class="time">14:30 – 14:50</span>
+              <h3>Av. Koeler + Feira Errejota</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <div class="chips"><span class="chip">Praça da Liberdade</span></div>
+          <ul class="notes"><li>Feirinha de rua na praça com produtos para turista, principalmente roupas</li></ul>
+          <div class="actions"><a class="pill" href="https://www.instagram.com/feiraerrejota/" target="_blank" rel="noopener">📷 @feiraerrejota</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-walk">🚶 <strong>3 min</strong> · 170 m</span><span class="leg-car">🚗 1 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;destination=Casa+de+Santos+Dumont%2C+R.+do+Encanto%2C+22%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;destination=Casa+de+Santos+Dumont%2C+R.+do+Encanto%2C+22%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>3 min</b> · 170 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 1 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela Av. Barão de Amazonas</div>
-          <div class="leg-tip"><strong>Melhor a pé.</strong> É logo ali.</div>
+          <div class="leg-tip"><b>Melhor a pé.</b> É logo ali.</div>
         </div>
       </li>
 
-      <li class="stop">
-        <div class="box">
-          <span class="time">14:50 – 15:40</span>
-          <h3>Casa de Santos Dumont</h3>
-          <ul>
-            <li>Você toparia ir de novo?</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/casasantosdumont/" target="_blank" rel="noopener">📷 @casasantosdumont</a>
+      <li class="stop " data-start="14:50" data-end="15:40">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">✈️</div>
+            <div class="stop-title">
+              <span class="time">14:50 – 15:40</span>
+              <h3>Casa de Santos Dumont</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <ul class="notes"><li>Você toparia ir de novo?</li></ul>
+          <div class="actions"><a class="pill" href="https://www.instagram.com/casasantosdumont/" target="_blank" rel="noopener">📷 @casasantosdumont</a></div>
         </div>
       </li>
 
-      <li class="gap-note">15:40 – 16:35 · tempo livre</li>
+      <li class="free" data-start="15:40" data-end="16:35"><span>☕️ 15:40 – 16:35 · tempo livre</span></li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-walk">🚶 <strong>12 min</strong> · 850 m</span><span class="leg-car">🚗 9 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Casa+de+Santos+Dumont%2C+R.+do+Encanto%2C+22%2C+Petr%C3%B3polis&amp;destination=Rua+Dezesseis+de+Mar%C3%A7o%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Casa+de+Santos+Dumont%2C+R.+do+Encanto%2C+22%2C+Petr%C3%B3polis&amp;destination=Rua+Dezesseis+de+Mar%C3%A7o%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>12 min</b> · 850 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 9 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela R. Dr. Nelson de Sá Earp</div>
-          <div class="leg-tip"><strong>Melhor a pé.</strong> De carro quase não economiza tempo.</div>
+          <div class="leg-tip"><b>Melhor a pé.</b> De carro quase não economiza tempo.</div>
         </div>
       </li>
 
-      <li class="stop xmas">
-        <div class="box">
-          <span class="time">16:35 – 17:10</span>
-          <h3>Natal Encantado da Rua 16</h3>
-          <ul>
-            <li>Rua decorada com decorações de Natal + pessoas vestidas com roupas natalinas</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/rua16demarco" target="_blank" rel="noopener">📷 @rua16demarco</a>
+      <li class="stop xmas" data-start="16:35" data-end="17:10">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">🎄</div>
+            <div class="stop-title">
+              <span class="time">16:35 – 17:10</span>
+              <h3>Natal Encantado da Rua 16</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <ul class="notes"><li>Rua decorada com decorações de Natal + pessoas vestidas com roupas natalinas</li></ul>
+          <div class="actions"><a class="pill" href="https://www.instagram.com/rua16demarco" target="_blank" rel="noopener">📷 @rua16demarco</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-walk">🚶 <strong>6 min</strong> · 450 m</span><span class="leg-car">🚗 6 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Rua+Dezesseis+de+Mar%C3%A7o%2C+Centro%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+%C3%81guia%2C+Pra%C3%A7a+Visconde+de+Mau%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
-          <div class="leg-tip"><strong>Melhor a pé.</strong> De carro leva o mesmo tempo.</div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Rua+Dezesseis+de+Mar%C3%A7o%2C+Centro%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+%C3%81guia%2C+Pra%C3%A7a+Visconde+de+Mau%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>6 min</b> · 450 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 6 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
+          <div class="leg-tip"><b>Melhor a pé.</b> De carro leva o mesmo tempo.</div>
         </div>
       </li>
 
-      <li class="stop xmas">
-        <div class="box">
-          <span class="time">17:10 – 17:30</span>
-          <h3>Natal Cervejeiro (Praça da Águia) + Feira Trama (Bohemia)</h3>
-          <ul>
-            <li>Natal Cervejeiro: mais uma feira com comida e artigos locais, mas com foco gastronômico em culinária alemã</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/feiradeguste" target="_blank" rel="noopener">📷 @feiradeguste</a>
+      <li class="stop xmas" data-start="17:10" data-end="17:30">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">🍺</div>
+            <div class="stop-title">
+              <span class="time">17:10 – 17:30</span>
+              <h3>Natal Cervejeiro (Praça da Águia) + Feira Trama (Bohemia)</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <ul class="notes"><li>Natal Cervejeiro: mais uma feira com comida e artigos locais, mas com foco gastronômico em culinária alemã</li></ul>
+          <div class="actions"><a class="pill" href="https://www.instagram.com/feiradeguste" target="_blank" rel="noopener">📷 @feiradeguste</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-walk">🚶 <strong>13 min</strong> · 950 m</span><span class="leg-car">🚗 6 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pra%C3%A7a+da+%C3%81guia%2C+Pra%C3%A7a+Visconde+de+Mau%C3%A1%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pra%C3%A7a+da+%C3%81guia%2C+Pra%C3%A7a+Visconde+de+Mau%C3%A1%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>13 min</b> · 950 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 6 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela R. Treze de Maio</div>
-          <div class="leg-tip"><strong>Melhor a pé</strong>, se não estiver chovendo forte. Com chuva, um carro de aplicativo leva uns 6 min.</div>
+          <div class="leg-tip"><b>Melhor a pé</b>, se não estiver chovendo forte. Com chuva, um carro de aplicativo leva uns 6 min.</div>
         </div>
       </li>
 
-      <li class="stop xmas">
-        <div class="box">
-          <span class="time">17:30 – 18:15</span>
-          <h3>Palácio de Cristal · Natal Imperial</h3>
-          <div class="tags"><span class="tag free">Grátis</span></div>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/natal_imperial/" target="_blank" rel="noopener">📷 @natal_imperial</a>
+      <li class="stop xmas" data-start="17:30" data-end="18:15">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">✨</div>
+            <div class="stop-title">
+              <span class="time">17:30 – 18:15</span>
+              <h3>Palácio de Cristal · Natal Imperial</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <div class="chips"><span class="chip ok">Grátis</span></div>
+          <div class="actions"><a class="pill" href="https://www.instagram.com/natal_imperial/" target="_blank" rel="noopener">📷 @natal_imperial</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-walk">🚶 <strong>2 min</strong> · 140 m</span><span class="leg-car">🚗 2 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;destination=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;destination=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>2 min</b> · 140 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 2 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">fica na mesma rua, em frente ao Palácio</div>
-          <div class="leg-tip"><strong>Melhor a pé.</strong></div>
+          <div class="leg-tip"><b>Melhor a pé.</b></div>
         </div>
       </li>
 
-      <li class="stop meal">
-        <div class="box">
-          <span class="time">18:15 – 19:00</span>
-          <h3>Jantar: Cantina Giulietta</h3>
-          <ul>
-            <li>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton</li>
-          </ul>
-          <div class="links">
-            <a class="btn" href="#restaurantes">🍽️ Ver os restaurantes</a>
+      <li class="stop meal" data-start="18:15" data-end="19:00">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">🍝</div>
+            <div class="stop-title">
+              <span class="time">18:15 – 19:00</span>
+              <h3>Jantar: Cantina Giulietta</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <ul class="notes"><li>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton</li></ul>
+          <div class="actions"><a class="pill" href="#r-giulietta">Ver o restaurante</a></div>
         </div>
       </li>
 
       <li class="leg">
-        <div class="leg-box">
-          <div class="leg-row"><span class="leg-label">Camerata</span><span class="leg-walk">🚶 <strong>2 min</strong> · 140 m</span><span class="leg-car">🚗 2 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+        <div class="leg-card">
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-label">Camerata</span><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>2 min</b> · 140 m</span><span class="leg-car"><span aria-hidden="true">🚗</span> 2 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">volta para o Palácio de Cristal</div>
-          <div class="leg-row"><span class="leg-label">Som e Luz</span><span class="leg-walk">🚶 <strong>17 min</strong> · 1,2 km</span><span class="leg-car">🚗 7 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <a class="leg-row" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="leg-label">Som e Luz</span><span class="leg-walk"><span aria-hidden="true">🚶</span> <b>17 min</b> · 1,2 km</span><span class="leg-car"><span aria-hidden="true">🚗</span> 7 min</span><span class="leg-go">Mapa<span class="chev" aria-hidden="true">›</span></span></a>
           <div class="leg-via">pela R. Treze de Maio</div>
-          <div class="leg-tip">Camerata: <strong>a pé</strong>. Som e Luz: dá para ir a pé, mas com chuva ou cansaço <strong>vale ir de carro</strong>.</div>
+          <div class="leg-tip">Camerata: <b>a pé</b>. Som e Luz: dá para ir a pé, mas com chuva ou cansaço <b>vale ir de carro</b>.</div>
         </div>
       </li>
 
-      <li class="stop xmas">
-        <div class="box">
-          <span class="time">19:00 – 19:45</span>
-          <h3>Show: Camerata no Palácio de Cristal ou Som e Luz no Museu Imperial</h3>
-          <div class="tags">
-            <span class="tag free">Camerata: grátis</span>
-            <span class="tag">Som e Luz: R$20</span>
+      <li class="stop xmas" data-start="19:00" data-end="19:45">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">🎻</div>
+            <div class="stop-title">
+              <span class="time">19:00 – 19:45</span>
+              <h3>Show: Camerata no Palácio de Cristal ou Som e Luz no Museu Imperial</h3>
+            </div>
+            <span class="badge" hidden></span>
           </div>
+          <div class="chips"><span class="chip ok">Camerata: grátis</span><span class="chip">Som e Luz: R$20</span></div>
         </div>
       </li>
 
-      <li class="stop end">
-        <div class="box">
-          <span class="time">19:45 – 20:00</span>
-          <h3>Saída</h3>
+      <li class="stop end" data-start="19:45" data-end="20:00">
+        <div class="card">
+          <div class="stop-head">
+            <div class="tile" aria-hidden="true">👋</div>
+            <div class="stop-title">
+              <span class="time">19:45 – 20:00</span>
+              <h3>Saída</h3>
+            </div>
+            <span class="badge" hidden></span>
+          </div>
         </div>
       </li>
 
@@ -503,10 +596,11 @@
   </section>
 
   <section id="restaurantes">
-    <div class="section-title">
+    <div class="section-head">
       <h2>Restaurantes</h2>
       <small>almoço e jantar</small>
     </div>
+    <p class="section-note">Fotos recentes de cada lugar e um espaço para o cardápio.</p>
 
     <!--
       Para trocar uma foto pelo post oficial do Instagram, substitua o conteúdo
@@ -516,7 +610,7 @@
     -->
     <div class="restaurants">
 
-      <article class="rest">
+      <article class="rest" id="r-ton">
         <div class="photo">
           <img src="https://xhqzakikatookphvjewy.supabase.co/storage/v1/object/public/site-media/uploads/2026/09/35c336ab-d909-40dc-87cf-bb2d3644f76b.webp"
                alt="Salão do Restaurante do Ton em Petrópolis" loading="lazy"
@@ -524,24 +618,24 @@
           <a class="credit" href="https://www.browniedoton.com.br/restaurante" target="_blank" rel="noopener">Foto: Restaurante do Ton</a>
         </div>
         <div class="body">
-          <span class="when">Almoço · opção 1</span>
+          <div class="kicker"><span class="when">Almoço · opção 1</span><span class="price">$$$$$$</span></div>
           <h3>Restaurante do Ton</h3>
-          <span class="price">$$$$$$</span>
           <p>Lugar instagramável. Fica na Rua da Imperatriz, 242, ao lado do Museu Imperial.</p>
-          <div class="menu" data-menu="ton">
-            <h4>📖 Cardápio</h4>
-            <div class="menu-grid"></div>
-            <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
-            <a class="btn" href="https://cardapio.browniedoton.com.br/restaurante-do-ton" target="_blank" rel="noopener">📋 Cardápio oficial on-line</a>
-          </div>
-          <div class="links">
-            <a class="btn ig" href="https://www.instagram.com/restaurantedoton/" target="_blank" rel="noopener">📷 Instagram</a>
-            <a class="btn" href="https://www.browniedoton.com.br/restaurante" target="_blank" rel="noopener">Mais informações</a>
+            <div class="menu" data-menu="ton">
+              <div class="row-head"><h4>Cardápio</h4><span class="menu-count"></span></div>
+              <div class="menu-strip"></div>
+              <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
+              <a class="pill" href="https://cardapio.browniedoton.com.br/restaurante-do-ton" target="_blank" rel="noopener">📋 Cardápio oficial on-line</a>
+            </div>
+          <div class="actions">
+            <a class="pill ig" href="https://www.instagram.com/restaurantedoton/" target="_blank" rel="noopener">📷 Instagram</a>
+            <a class="pill" href="https://www.browniedoton.com.br/restaurante" target="_blank" rel="noopener">Mais informações</a>
+            <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+do+Ton+Rua+da+Imperatriz+242+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
           </div>
         </div>
       </article>
 
-      <article class="rest">
+      <article class="rest" id="r-dangelo">
         <div class="photo embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfiIds2m_tL/" data-instgrm-version="14">
             <a class="placeholder ph-dangelo" href="https://www.instagram.com/p/DfiIds2m_tL/" target="_blank" rel="noopener">
@@ -551,24 +645,23 @@
           </blockquote>
         </div>
         <div class="body">
-          <span class="when">Almoço · opção 2</span>
+          <div class="kicker"><span class="when">Almoço · opção 2</span><span class="price">$$$</span></div>
           <h3>Casa D’Angelo</h3>
-          <span class="price">$$$</span>
           <p>Mais em conta. Fica na Rua do Imperador, 700, no Centro.</p>
           <span class="src">Foto: <a href="https://www.instagram.com/p/DfiIds2m_tL/" target="_blank" rel="noopener">post de @casa.dangelo</a>, 9 nov 2026</span>
-          <div class="menu" data-menu="dangelo">
-            <h4>📖 Cardápio</h4>
-            <div class="menu-grid"></div>
-            <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
-          </div>
-          <div class="links">
-            <a class="btn ig" href="https://www.instagram.com/casa.dangelo/" target="_blank" rel="noopener">📷 Instagram</a>
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+D%27Angelo+Rua+do+Imperador+700+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
+            <div class="menu" data-menu="dangelo">
+              <div class="row-head"><h4>Cardápio</h4><span class="menu-count"></span></div>
+              <div class="menu-strip"></div>
+              <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
+            </div>
+          <div class="actions">
+            <a class="pill ig" href="https://www.instagram.com/casa.dangelo/" target="_blank" rel="noopener">📷 Instagram</a>
+            <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+D%27Angelo+Rua+do+Imperador+700+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
           </div>
         </div>
       </article>
 
-      <article class="rest">
+      <article class="rest" id="r-giulietta">
         <div class="photo embed">
           <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgdSQAey88J/" data-instgrm-version="14">
             <a class="placeholder ph-giulietta" href="https://www.instagram.com/p/DgdSQAey88J/" target="_blank" rel="noopener">
@@ -578,18 +671,18 @@
           </blockquote>
         </div>
         <div class="body">
-          <span class="when">Jantar</span>
+          <div class="kicker"><span class="when">Jantar</span></div>
           <h3>Cantina Giulietta</h3>
           <p>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton. Fica em frente ao Palácio de Cristal.</p>
           <span class="src">Foto: <a href="https://www.instagram.com/p/DgdSQAey88J/" target="_blank" rel="noopener">post de @cantinagiulietta</a>, 2 dez 2026</span>
-          <div class="menu" data-menu="giulietta">
-            <h4>📖 Cardápio</h4>
-            <div class="menu-grid"></div>
-            <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
-          </div>
-          <div class="links">
-            <a class="btn ig" href="https://www.instagram.com/cantinagiulietta/" target="_blank" rel="noopener">📷 Instagram</a>
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cantina+Giulietta+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
+            <div class="menu" data-menu="giulietta">
+              <div class="row-head"><h4>Cardápio</h4><span class="menu-count"></span></div>
+              <div class="menu-strip"></div>
+              <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
+            </div>
+          <div class="actions">
+            <a class="pill ig" href="https://www.instagram.com/cantinagiulietta/" target="_blank" rel="noopener">📷 Instagram</a>
+            <a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Cantina+Giulietta+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
           </div>
         </div>
       </article>
@@ -597,11 +690,19 @@
     </div>
   </section>
 
+  <footer>
+    Bom passeio! 🎄 Horários e preços podem mudar, então vale confirmar antes de sair.
+  </footer>
+
 </main>
 
-<footer>
-  Bom passeio! 🎄 Horários e preços podem mudar, então vale confirmar antes de sair.
-</footer>
+<nav class="tabbar" aria-label="Atalhos">
+  <div class="tabbar-inner">
+    <a class="tab on" href="#roteiro" data-sec="roteiro"><span class="ico" aria-hidden="true">🗓️</span>Roteiro</a>
+    <button class="tab" type="button" id="tab-agora"><span class="ico" aria-hidden="true">📍</span><span id="tab-agora-label">Agora</span></button>
+    <a class="tab" href="#restaurantes" data-sec="restaurantes"><span class="ico" aria-hidden="true">🍽️</span>Restaurantes</a>
+  </div>
+</nav>
 
 <script>
   // ===== FOTOS DOS CARDÁPIOS =====
@@ -617,7 +718,7 @@
   document.querySelectorAll('.menu[data-menu]').forEach(function (box) {
     var fotos = CARDAPIOS[box.getAttribute('data-menu')] || [];
     if (!fotos.length) return;
-    var grid = box.querySelector('.menu-grid');
+    var strip = box.querySelector('.menu-strip');
     var nome = box.closest('.rest').querySelector('h3').textContent;
     fotos.forEach(function (src, i) {
       var a = document.createElement('a');
@@ -625,11 +726,83 @@
       var img = document.createElement('img');
       img.src = src; img.loading = 'lazy';
       img.alt = 'Cardápio do ' + nome + ', foto ' + (i + 1);
-      a.appendChild(img); grid.appendChild(a);
+      a.appendChild(img); strip.appendChild(a);
     });
-    var vazio = box.querySelector('.menu-empty');
-    vazio.textContent = 'Toque numa foto para abrir em tela cheia e dar zoom.';
+    box.querySelector('.menu-count').textContent = fotos.length + (fotos.length > 1 ? ' fotos' : ' foto');
+    box.querySelector('.menu-empty').textContent = 'Deslize para o lado e toque numa foto para abrir em tela cheia.';
   });
+
+  // ===== BARRA DE CIMA: mostra o título pequeno ao rolar =====
+  var navbar = document.getElementById('navbar');
+  var large = document.getElementById('topo');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      navbar.classList.toggle('scrolled', !e[0].isIntersecting);
+    }, { rootMargin: '-40px 0px 0px 0px' }).observe(large);
+
+    // Marca a aba da seção que está na tela
+    var links = document.querySelectorAll('[data-sec]');
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('data-sec') === en.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' }).observe(document.getElementById('roteiro'));
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (l) { l.classList.toggle('on', l.getAttribute('data-sec') === 'restaurantes'); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' }).observe(document.getElementById('restaurantes'));
+  }
+
+  // ===== AGORA: destaca a parada do momento no dia do passeio (horário de Brasília) =====
+  (function () {
+    var DIA = '2026-12-12';
+    var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date()).reduce(function (o, p) { o[p.type] = p.value; return o; }, {});
+    var hoje = parts.year + '-' + parts.month + '-' + parts.day;
+    var agora = parts.hour + ':' + parts.minute;
+    var status = document.getElementById('status');
+    var alvo = null;
+    var stops = Array.prototype.slice.call(document.querySelectorAll('.stop'));
+
+    var dias = Math.round((Date.parse(DIA) - Date.parse(hoje)) / 86400000);
+    if (dias > 1) status.textContent = '⏳ Faltam ' + dias + ' dias';
+    else if (dias === 1) status.textContent = '⏳ É amanhã!';
+    else if (dias < 0) status.textContent = '✅ Passeio feito';
+    else {
+      var atual = null, proxima = null;
+      stops.forEach(function (li) {
+        var s = li.getAttribute('data-start'), e = li.getAttribute('data-end');
+        if (agora >= e) li.classList.add('past');
+        else if (agora >= s) atual = li;
+        else if (!proxima) proxima = li;
+      });
+      if (atual) {
+        atual.classList.add('now');
+        var b = atual.querySelector('.badge'); b.textContent = 'Agora'; b.hidden = false;
+        status.textContent = '📍 Agora: ' + atual.querySelector('h3').textContent;
+        alvo = atual;
+      }
+      if (proxima) {
+        var b2 = proxima.querySelector('.badge'); b2.textContent = 'A seguir'; b2.classList.add('next'); b2.hidden = false;
+        if (!atual) status.textContent = '⏭️ A seguir: ' + proxima.querySelector('h3').textContent + ' às ' + proxima.getAttribute('data-start');
+        alvo = alvo || proxima;
+      }
+      if (!atual && !proxima) status.textContent = '✅ Passeio feito';
+    }
+
+    var tab = document.getElementById('tab-agora');
+    if (!alvo) {
+      document.getElementById('tab-agora-label').textContent = 'Início';
+      tab.querySelector('.ico').textContent = '🏁';
+      alvo = stops[0];
+    }
+    tab.addEventListener('click', function () {
+      alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
 
   // Carrega o script oficial do Instagram só se houver algum post incorporado.
   if (document.querySelector('.instagram-media')) {

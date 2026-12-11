@@ -44,6 +44,12 @@ Cada restaurante tem um espaço "Cardápio". Para colocar fotos:
 
 No celular, tocar numa foto abre ela em tela cheia, com zoom. O Restaurante do Ton também tem um link para o cardápio oficial on-line.
 
-## Celular
+## Visual e celular
 
-O site foi ajustado para celular (Android e iPhone): uma coluna só, botões maiores para tocar, nada vazando para o lado e a barra do navegador na cor do site.
+O visual segue o estilo dos apps do iPhone e é pensado primeiro para o celular (funciona igual no Android):
+
+- título grande, barra de cima com efeito de vidro fosco e barra de atalhos embaixo (Roteiro, Agora, Restaurantes);
+- cartões arredondados, modo escuro automático e botões grandes para o dedo;
+- no dia do passeio (12/12, horário de Brasília), a parada do momento ganha o selo "Agora" e a próxima, "A seguir". O atalho "Agora" leva direto até ela.
+
+Para mudar textos, basta editar o `index.html`.
