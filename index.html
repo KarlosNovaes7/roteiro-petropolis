@@ -2,7 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173f31">
+  <meta name="mobile-web-app-capable" content="yes">
   <title>Petrópolis · Sábado 12/12</title>
   <meta name="description" content="Roteiro de um dia em Petrópolis no sábado, 12/12, das 11h às 20h: museus, Natal, feiras e restaurantes.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
@@ -174,12 +176,77 @@
     }
     .btn.ig:hover { color: #fff; opacity: .92; }
 
-    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 40px; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+
+    /* Trajetos entre as paradas */
+    .legs-note { margin: -8px 0 18px; color: var(--muted); font-size: 14px; }
+    .leg { position: relative; padding-left: 46px; margin: -6px 0 12px; }
+    .leg::before {
+      content: "↓"; position: absolute; left: 6px; top: 8px;
+      width: 20px; text-align: center; font-size: 14px; color: var(--muted);
+      background: var(--bg); line-height: 1.4;
+    }
+    .leg-box {
+      border: 1px dashed #cfc6b5; border-radius: 12px; background: #fbfaf7;
+      padding: 10px 14px; font-size: 14px;
+    }
+    .leg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+    .leg-row + .leg-via + .leg-row, .leg-row + .leg-row { margin-top: 8px; }
+    .leg-label { font-weight: 600; min-width: 74px; }
+    .leg-car { color: var(--muted); }
+    .leg-link {
+      margin-left: auto; font-weight: 500; text-decoration: none;
+      display: inline-flex; align-items: center; min-height: 32px;
+    }
+    .leg-via { color: var(--muted); font-size: 13px; }
+    .leg-tip { margin-top: 6px; }
+
+    /* Cardápios */
+    .menu { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .menu h4 { margin: 0 0 8px; font-size: 15px; font-family: inherit; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+    .menu-grid:empty { display: none; }
+    .menu-grid a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 4; background: #ece6da; }
+    .menu-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .menu-empty { font-size: 14px; color: var(--muted); margin: 0 0 8px !important; }
+    .menu .btn { margin-top: 4px; }
+
+    /* Celular (Android e iPhone) */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { overflow-x: hidden; overflow-wrap: anywhere; }
+    img, iframe { max-width: 100%; }
+    .rest .photo iframe { min-width: 0 !important; width: 100% !important; }
+    .btn { max-width: 100%; }
+    a, button, summary { -webkit-tap-highlight-color: rgba(31,92,69,.15); }
+
+    @media (max-width: 600px) {
+      .restaurants { grid-template-columns: 1fr; }
+      .btn { min-height: 44px; padding: 10px 14px; font-size: 15px; }
+      .hero nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 10px 18px; }
+      .leg-link { min-height: 44px; }
+      .section-title h2 { font-size: 25px; }
+      .stop h3 { font-size: 19px; }
+      .rain { padding: 14px 16px; }
+    }
 
     @media (max-width: 480px) {
       .hero { padding: 44px 16px 64px; }
-      .stop { padding-left: 40px; }
+      .stop, .leg { padding-left: 40px; }
+      .leg::before { left: 6px; }
       .gap-note { margin-left: 40px; }
+      .stop .box { padding: 14px 15px; }
+      .leg-box { padding: 10px 12px; }
+      .leg-link { margin-left: 0; }
+      .links { gap: 6px; }
+    }
+
+    @media (max-width: 360px) {
+      main { padding: 0 10px 56px; }
+      .stop, .leg { padding-left: 34px; }
+      .timeline::before { left: 12px; }
+      .stop::before { left: 5px; }
+      .leg::before { left: 3px; }
+      .gap-note { margin-left: 34px; }
     }
   </style>
 </head>
@@ -209,6 +276,7 @@
       <h2>Roteiro</h2>
       <small>11 paradas</small>
     </div>
+    <p class="legs-note">🚶 Entre as paradas está o trajeto, com distância e tempo a pé e de carro. Todos os trechos são planos. Tempos do Google Maps, consultados em 11/12; no sábado o trânsito pode estar mais lento.</p>
 
     <ol class="timeline">
 
@@ -222,6 +290,14 @@
           <div class="links">
             <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60+-+Centro%2C+Petr%C3%B3polis+-+RJ%2C+25685-300" target="_blank" rel="noopener">📍 R. São Pedro de Alcântara, 60 – Centro</a>
           </div>
+        </div>
+      </li>
+
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-walk">🚶 <strong>8 min</strong> · 550 m</span><span class="leg-car">🚗 4 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela R. Raul de Leoni e R. da Imperatriz</div>
+          <div class="leg-tip"><strong>Melhor a pé.</strong> É perto e plano.</div>
         </div>
       </li>
 
@@ -243,6 +319,16 @@
         </div>
       </li>
 
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-label">Ton</span><span class="leg-walk">🚶 <strong>2 min</strong> · 140 m</span><span class="leg-car">🚗 1 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">fica na mesma rua, R. da Imperatriz</div>
+          <div class="leg-row"><span class="leg-label">D’Angelo</span><span class="leg-walk">🚶 <strong>4 min</strong> · 240 m</span><span class="leg-car">🚗 2 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela R. da Imperatriz e a ponte</div>
+          <div class="leg-tip"><strong>Melhor a pé</strong> para qualquer um dos dois.</div>
+        </div>
+      </li>
+
       <li class="stop meal">
         <div class="box">
           <span class="time">13:20 – 14:30</span>
@@ -257,6 +343,16 @@
         </div>
       </li>
 
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-label">do Ton</span><span class="leg-walk">🚶 <strong>14 min</strong> · 1,0 km</span><span class="leg-car">🚗 4 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela própria Av. Koeler</div>
+          <div class="leg-row"><span class="leg-label">do D’Angelo</span><span class="leg-walk">🚶 <strong>12 min</strong> · 850 m</span><span class="leg-car">🚗 5 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela Rua do Imperador</div>
+          <div class="leg-tip"><strong>Melhor a pé.</strong> Saindo do Ton, a caminhada já é o passeio pela Av. Koeler.</div>
+        </div>
+      </li>
+
       <li class="stop">
         <div class="box">
           <span class="time">14:30 – 14:50</span>
@@ -268,6 +364,14 @@
           <div class="links">
             <a class="btn" href="https://www.instagram.com/feiraerrejota/" target="_blank" rel="noopener">📷 @feiraerrejota</a>
           </div>
+        </div>
+      </li>
+
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-walk">🚶 <strong>3 min</strong> · 170 m</span><span class="leg-car">🚗 1 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;destination=Casa+de+Santos+Dumont%2C+R.+do+Encanto%2C+22%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela Av. Barão de Amazonas</div>
+          <div class="leg-tip"><strong>Melhor a pé.</strong> É logo ali.</div>
         </div>
       </li>
 
@@ -286,6 +390,14 @@
 
       <li class="gap-note">15:40 – 16:35 · tempo livre</li>
 
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-walk">🚶 <strong>12 min</strong> · 850 m</span><span class="leg-car">🚗 9 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Casa+de+Santos+Dumont%2C+R.+do+Encanto%2C+22%2C+Petr%C3%B3polis&amp;destination=Rua+Dezesseis+de+Mar%C3%A7o%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela R. Dr. Nelson de Sá Earp</div>
+          <div class="leg-tip"><strong>Melhor a pé.</strong> De carro quase não economiza tempo.</div>
+        </div>
+      </li>
+
       <li class="stop xmas">
         <div class="box">
           <span class="time">16:35 – 17:10</span>
@@ -296,6 +408,13 @@
           <div class="links">
             <a class="btn" href="https://www.instagram.com/rua16demarco" target="_blank" rel="noopener">📷 @rua16demarco</a>
           </div>
+        </div>
+      </li>
+
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-walk">🚶 <strong>6 min</strong> · 450 m</span><span class="leg-car">🚗 6 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Rua+Dezesseis+de+Mar%C3%A7o%2C+Centro%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+%C3%81guia%2C+Pra%C3%A7a+Visconde+de+Mau%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-tip"><strong>Melhor a pé.</strong> De carro leva o mesmo tempo.</div>
         </div>
       </li>
 
@@ -312,6 +431,14 @@
         </div>
       </li>
 
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-walk">🚶 <strong>13 min</strong> · 950 m</span><span class="leg-car">🚗 6 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pra%C3%A7a+da+%C3%81guia%2C+Pra%C3%A7a+Visconde+de+Mau%C3%A1%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela R. Treze de Maio</div>
+          <div class="leg-tip"><strong>Melhor a pé</strong>, se não estiver chovendo forte. Com chuva, um carro de aplicativo leva uns 6 min.</div>
+        </div>
+      </li>
+
       <li class="stop xmas">
         <div class="box">
           <span class="time">17:30 – 18:15</span>
@@ -320,6 +447,14 @@
           <div class="links">
             <a class="btn" href="https://www.instagram.com/natal_imperial/" target="_blank" rel="noopener">📷 @natal_imperial</a>
           </div>
+        </div>
+      </li>
+
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-walk">🚶 <strong>2 min</strong> · 140 m</span><span class="leg-car">🚗 2 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;destination=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">fica na mesma rua, em frente ao Palácio</div>
+          <div class="leg-tip"><strong>Melhor a pé.</strong></div>
         </div>
       </li>
 
@@ -333,6 +468,16 @@
           <div class="links">
             <a class="btn" href="#restaurantes">🍽️ Ver os restaurantes</a>
           </div>
+        </div>
+      </li>
+
+      <li class="leg">
+        <div class="leg-box">
+          <div class="leg-row"><span class="leg-label">Camerata</span><span class="leg-walk">🚶 <strong>2 min</strong> · 140 m</span><span class="leg-car">🚗 2 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">volta para o Palácio de Cristal</div>
+          <div class="leg-row"><span class="leg-label">Som e Luz</span><span class="leg-walk">🚶 <strong>17 min</strong> · 1,2 km</span><span class="leg-car">🚗 7 min</span><a class="leg-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">Ver no mapa</a></div>
+          <div class="leg-via">pela R. Treze de Maio</div>
+          <div class="leg-tip">Camerata: <strong>a pé</strong>. Som e Luz: dá para ir a pé, mas com chuva ou cansaço <strong>vale ir de carro</strong>.</div>
         </div>
       </li>
 
@@ -383,6 +528,12 @@
           <h3>Restaurante do Ton</h3>
           <span class="price">$$$$$$</span>
           <p>Lugar instagramável. Fica na Rua da Imperatriz, 242, ao lado do Museu Imperial.</p>
+          <div class="menu" data-menu="ton">
+            <h4>📖 Cardápio</h4>
+            <div class="menu-grid"></div>
+            <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
+            <a class="btn" href="https://cardapio.browniedoton.com.br/restaurante-do-ton" target="_blank" rel="noopener">📋 Cardápio oficial on-line</a>
+          </div>
           <div class="links">
             <a class="btn ig" href="https://www.instagram.com/restaurantedoton/" target="_blank" rel="noopener">📷 Instagram</a>
             <a class="btn" href="https://www.browniedoton.com.br/restaurante" target="_blank" rel="noopener">Mais informações</a>
@@ -405,6 +556,11 @@
           <span class="price">$$$</span>
           <p>Mais em conta. Fica na Rua do Imperador, 700, no Centro.</p>
           <span class="src">Foto: <a href="https://www.instagram.com/p/DfiIds2m_tL/" target="_blank" rel="noopener">post de @casa.dangelo</a>, 9 nov 2026</span>
+          <div class="menu" data-menu="dangelo">
+            <h4>📖 Cardápio</h4>
+            <div class="menu-grid"></div>
+            <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
+          </div>
           <div class="links">
             <a class="btn ig" href="https://www.instagram.com/casa.dangelo/" target="_blank" rel="noopener">📷 Instagram</a>
             <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+D%27Angelo+Rua+do+Imperador+700+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
@@ -426,6 +582,11 @@
           <h3>Cantina Giulietta</h3>
           <p>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton. Fica em frente ao Palácio de Cristal.</p>
           <span class="src">Foto: <a href="https://www.instagram.com/p/DgdSQAey88J/" target="_blank" rel="noopener">post de @cantinagiulietta</a>, 2 dez 2026</span>
+          <div class="menu" data-menu="giulietta">
+            <h4>📖 Cardápio</h4>
+            <div class="menu-grid"></div>
+            <p class="menu-empty">Ainda sem fotos do cardápio por aqui.</p>
+          </div>
           <div class="links">
             <a class="btn ig" href="https://www.instagram.com/cantinagiulietta/" target="_blank" rel="noopener">📷 Instagram</a>
             <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cantina+Giulietta+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
@@ -443,6 +604,33 @@
 </footer>
 
 <script>
+  // ===== FOTOS DOS CARDÁPIOS =====
+  // Para adicionar: salve a foto na pasta do restaurante (cardapios/ton, cardapios/dangelo
+  // ou cardapios/giulietta) e escreva o caminho na lista abaixo, entre aspas e com vírgula.
+  // Exemplo: ton: ["cardapios/ton/pagina-1.jpg", "cardapios/ton/pagina-2.jpg"],
+  var CARDAPIOS = {
+    ton: [],
+    dangelo: [],
+    giulietta: []
+  };
+
+  document.querySelectorAll('.menu[data-menu]').forEach(function (box) {
+    var fotos = CARDAPIOS[box.getAttribute('data-menu')] || [];
+    if (!fotos.length) return;
+    var grid = box.querySelector('.menu-grid');
+    var nome = box.closest('.rest').querySelector('h3').textContent;
+    fotos.forEach(function (src, i) {
+      var a = document.createElement('a');
+      a.href = src; a.target = '_blank'; a.rel = 'noopener';
+      var img = document.createElement('img');
+      img.src = src; img.loading = 'lazy';
+      img.alt = 'Cardápio do ' + nome + ', foto ' + (i + 1);
+      a.appendChild(img); grid.appendChild(a);
+    });
+    var vazio = box.querySelector('.menu-empty');
+    vazio.textContent = 'Toque numa foto para abrir em tela cheia e dar zoom.';
+  });
+
   // Carrega o script oficial do Instagram só se houver algum post incorporado.
   if (document.querySelector('.instagram-media')) {
     var s = document.createElement('script');

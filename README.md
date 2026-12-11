@@ -28,3 +28,22 @@ Para trocar por outro post, troque o conteúdo da `<div class="photo">` do resta
 ```
 
 O script oficial do Instagram é carregado automaticamente quando existe algum post incorporado.
+
+## Trajetos entre as paradas
+
+Entre cada parada do roteiro há um bloco com a distância e o tempo a pé e de carro, a sugestão de como ir e um botão "Ver no mapa", que abre o trajeto a pé no Google Maps (no Android, abre direto no app).
+
+Os números vieram do Google Maps, consultado em 11/12/2026. Todos os trechos são planos e curtos, então quase tudo é melhor a pé.
+
+## Cardápios
+
+Cada restaurante tem um espaço "Cardápio". Para colocar fotos:
+
+1. Salve a foto em `cardapios/ton/`, `cardapios/dangelo/` ou `cardapios/giulietta/`.
+2. No fim do `index.html`, escreva o caminho na lista `CARDAPIOS`, por exemplo `ton: ["cardapios/ton/pagina-1.jpg"]`.
+
+No celular, tocar numa foto abre ela em tela cheia, com zoom. O Restaurante do Ton também tem um link para o cardápio oficial on-line.
+
+## Celular
+
+O site foi ajustado para celular (Android e iPhone): uma coluna só, botões maiores para tocar, nada vazando para o lado e a barra do navegador na cor do site.
