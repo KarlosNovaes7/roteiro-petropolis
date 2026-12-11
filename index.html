@@ -854,31 +854,57 @@
 
 <script>
   // ===== FOTOS DOS CARDÁPIOS =====
-  // Para adicionar: salve a foto na pasta do restaurante (cardapios/ton, cardapios/dangelo
-  // ou cardapios/giulietta) e escreva o caminho na lista abaixo, entre aspas e com vírgula.
-  // Exemplo: ton: ["cardapios/ton/pagina-1.jpg", "cardapios/ton/pagina-2.jpg"],
+  // As fotos aparecem sozinhas: basta enviar as imagens (jpg, jpeg, png ou webp) para a pasta
+  // do restaurante no GitHub: cardapios/ton, cardapios/dangelo ou cardapios/giulietta.
+  // Elas entram em ordem alfabética do nome do arquivo.
+  // Se quiser fixar fotos à mão, também dá para escrever o caminho na lista abaixo.
+  // Exemplo: giulietta: ["cardapios/giulietta/pagina-1.jpg"],
   var CARDAPIOS = {
     ton: [],
     dangelo: [],
     giulietta: []
   };
+  var REPO_ARVORE = 'https://api.github.com/repos/KarlosNovaes7/roteiro-petropolis/git/trees/main?recursive=1';
 
-  document.querySelectorAll('.menu[data-menu]').forEach(function (box) {
-    var fotos = CARDAPIOS[box.getAttribute('data-menu')] || [];
-    if (!fotos.length) return;
-    var strip = box.querySelector('.menu-strip');
-    var nome = box.closest('.rest').querySelector('h3').textContent;
-    fotos.forEach(function (src, i) {
-      var a = document.createElement('a');
-      a.href = src; a.target = '_blank'; a.rel = 'noopener';
-      var img = document.createElement('img');
-      img.src = src; img.loading = 'lazy';
-      img.alt = 'Cardápio do ' + nome + ', foto ' + (i + 1);
-      a.appendChild(img); strip.appendChild(a);
+  function mostrarCardapios(extras) {
+    document.querySelectorAll('.menu[data-menu]').forEach(function (box) {
+      var chave = box.getAttribute('data-menu');
+      var fotos = (CARDAPIOS[chave] || []).slice();
+      (extras[chave] || []).forEach(function (f) { if (fotos.indexOf(f) < 0) fotos.push(f); });
+      var strip = box.querySelector('.menu-strip');
+      var nome = box.closest('.rest').querySelector('h3').textContent;
+      strip.innerHTML = '';
+      var vivas = 0;
+      function atualizar() {
+        box.querySelector('.menu-count').textContent = vivas ? vivas + (vivas > 1 ? ' fotos' : ' foto') : '';
+        box.querySelector('.menu-empty').textContent = vivas
+          ? 'Deslize para o lado e toque numa foto para abrir em tela cheia.'
+          : 'Ainda sem fotos do cardápio por aqui.';
+      }
+      fotos.forEach(function (src, i) {
+        var url = src.split('/').map(encodeURIComponent).join('/');
+        var a = document.createElement('a');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener';
+        var img = document.createElement('img');
+        img.src = url; img.loading = 'lazy';
+        img.alt = 'Cardápio do ' + nome + ', foto ' + (i + 1);
+        img.onerror = function () { a.remove(); vivas--; atualizar(); };
+        a.appendChild(img); strip.appendChild(a); vivas++;
+      });
+      atualizar();
     });
-    box.querySelector('.menu-count').textContent = fotos.length + (fotos.length > 1 ? ' fotos' : ' foto');
-    box.querySelector('.menu-empty').textContent = 'Deslize para o lado e toque numa foto para abrir em tela cheia.';
-  });
+  }
+  mostrarCardapios({});
+  fetch(REPO_ARVORE).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d || !d.tree) return;
+    var extras = {};
+    d.tree.forEach(function (it) {
+      var m = it.type === 'blob' && /^cardapios\/(ton|dangelo|giulietta)\/[^/]+\.(jpe?g|png|webp|gif)$/i.exec(it.path);
+      if (m) (extras[m[1]] = extras[m[1]] || []).push(it.path);
+    });
+    Object.keys(extras).forEach(function (k) { extras[k].sort(function (a, b) { return a.localeCompare(b, 'pt-BR', { numeric: true }); }); });
+    mostrarCardapios(extras);
+  }).catch(function () {});
 
   // ===== BARRA DE CIMA: mostra o título pequeno ao rolar =====
   var navbar = document.getElementById('navbar');

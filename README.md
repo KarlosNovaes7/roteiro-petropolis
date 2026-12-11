@@ -37,10 +37,7 @@ Os números vieram do Google Maps, consultado em 11/12/2026. Todos os trechos s�
 
 ## Cardápios
 
-Cada restaurante tem um espaço "Cardápio". Para colocar fotos:
-
-1. Salve a foto em `cardapios/ton/`, `cardapios/dangelo/` ou `cardapios/giulietta/`.
-2. No fim do `index.html`, escreva o caminho na lista `CARDAPIOS`, por exemplo `ton: ["cardapios/ton/pagina-1.jpg"]`.
+Cada restaurante tem um espaço "Cardápio". Para colocar fotos, envie as imagens (`.jpg`, `.jpeg`, `.png` ou `.webp`) para `cardapios/ton/`, `cardapios/dangelo/` ou `cardapios/giulietta/` pelo **Add file › Upload files** do GitHub. Elas aparecem sozinhas no site em cerca de 1 minuto, em ordem alfabética do nome (use `01.jpg`, `02.jpg`... para escolher a ordem). Não apague o `.gitkeep` de cada pasta.
 
 No celular, tocar numa foto abre ela em tela cheia, com zoom. O Restaurante do Ton também tem um link para o cardápio oficial on-line.
 
