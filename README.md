@@ -61,6 +61,10 @@ Preços e horários vêm do Google e de avaliações, conferidos em 11/12/2026. 
 - Para desfazer um check, toque nele de novo. O botão **Recomeçar** apaga tudo.
 - Os checks ficam salvos **no próprio celular** (funcionam sem internet e continuam lá ao abrir o site de novo). Cada celular tem os seus.
 
+## Modo claro e escuro
+
+No topo há um botão que alterna entre **Auto** (segue o tema do celular), **Claro** e **Escuro**. A escolha fica salva no aparelho.
+
 ## Visual e celular
 
 O visual segue o estilo dos apps do iPhone e é pensado primeiro para o celular (funciona igual no Android):

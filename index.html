@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <script>try { var t = localStorage.getItem('petropolis-tema'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
   <meta name="color-scheme" content="light dark">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -42,8 +43,30 @@
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
     }
+    :root[data-theme="dark"] {
+      --bg: #000000;
+      --card: #1c1c1e;
+      --card-2: #2c2c2e;
+      --ink: #f5f5f7;
+      --muted: #98989f;
+      --faint: #636366;
+      --sep: rgba(84, 84, 88, .55);
+      --fill: rgba(118, 118, 128, .24);
+      --accent: #34c78f;
+      --accent-ink: #00140d;
+      --accent-soft: rgba(52, 199, 143, .16);
+      --red: #ff6b5b;
+      --red-soft: rgba(255, 107, 91, .16);
+      --gold: #f2c04d;
+      --gold-soft: rgba(242, 192, 77, .16);
+      --blue: #4c9bff;
+      --bar: rgba(22, 22, 24, .72);
+      --shadow: 0 0 0 1px rgba(255,255,255,.04);
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] { color-scheme: light; }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #000000;
         --card: #1c1c1e;
         --card-2: #2c2c2e;
@@ -93,6 +116,9 @@
     .navbar .small-title { font-weight: 600; font-size: 17px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
     .navbar.scrolled .small-title { opacity: 1; transform: none; }
     .navbar .date { font-size: 15px; color: var(--muted); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .theme-btn { border: 0; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--fill); border-radius: 999px; min-height: 32px; padding: 0 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: transform .12s; }
+    .theme-btn:active { transform: scale(.94); }
 
     main { max-width: 680px; margin: 0 auto; padding: 0 16px calc(110px + env(safe-area-inset-bottom)); }
 
@@ -466,7 +492,7 @@
 <header class="navbar" id="navbar">
   <div class="navbar-inner">
     <span class="small-title">Petrópolis</span>
-    <span class="date">Sáb, 12 dez</span>
+    <span class="nav-right"><span class="date">Sáb, 12 dez</span><button class="theme-btn" id="tema" type="button" aria-label="Mudar entre modo claro e escuro"><span id="tema-ico" aria-hidden="true">🌓</span> <span id="tema-txt">Auto</span></button></span>
   </div>
 </header>
 
@@ -1576,6 +1602,33 @@
     render();
   })();
 
+  // ===== MODO CLARO / ESCURO =====
+  // Toque no botão do topo: Auto (segue o celular) → Claro → Escuro. A escolha fica salva no aparelho.
+  (function () {
+    var KEY = 'petropolis-tema';
+    var ordem = ['auto', 'light', 'dark'];
+    var nomes = { auto: ['🌓', 'Auto'], light: ['☀️', 'Claro'], dark: ['🌙', 'Escuro'] };
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    var cores = { light: '#f2f2f7', dark: '#000000' };
+    var atual = 'auto';
+    try { atual = localStorage.getItem(KEY) || 'auto'; } catch (e) {}
+    if (ordem.indexOf(atual) < 0) atual = 'auto';
+    function aplicar(t) {
+      var raiz = document.documentElement;
+      if (t === 'auto') raiz.removeAttribute('data-theme'); else raiz.setAttribute('data-theme', t);
+      metas[0].content = t === 'auto' ? cores.light : cores[t];
+      metas[1].content = t === 'auto' ? cores.dark : cores[t];
+      document.getElementById('tema-ico').textContent = nomes[t][0];
+      document.getElementById('tema-txt').textContent = nomes[t][1];
+      document.getElementById('tema').setAttribute('aria-label', 'Tema: ' + nomes[t][1] + '. Toque para mudar');
+    }
+    aplicar(atual);
+    document.getElementById('tema').addEventListener('click', function () {
+      atual = ordem[(ordem.indexOf(atual) + 1) % ordem.length];
+      try { if (atual === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, atual); } catch (e) {}
+      aplicar(atual);
+    });
+  })();
 
   // ===== ABA "ONDE COMER" =====
   (function () {
