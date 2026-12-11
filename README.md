@@ -44,6 +44,14 @@ Cada restaurante tem um espaço "Cardápio". Para colocar fotos:
 
 No celular, tocar numa foto abre ela em tela cheia, com zoom. O Restaurante do Ton também tem um link para o cardápio oficial on-line.
 
+## Check das paradas (modo jogo)
+
+- Cada parada do roteiro tem um botão **Estive aqui**. Ao tocar, aparece a tela **Atração confirmada!** com confete, **+100 XP** e a barra de progresso.
+- O cartão verde do topo mostra o nível (de *Turista* até *Lenda de Petrópolis*), o XP e as conquistas: 👑 Manhã imperial, 🍝 Bom de garfo, 🎄 Espírito natalino e 🏆 Passeio completo.
+- Ao confirmar as 11 paradas, aparece a comemoração de **Passeio completo**.
+- Para desfazer um check, toque nele de novo. O botão **Recomeçar** apaga tudo.
+- Os checks ficam salvos **no próprio celular** (funcionam sem internet e continuam lá ao abrir o site de novo). Cada celular tem os seus.
+
 ## Visual e celular
 
 O visual segue o estilo dos apps do iPhone e é pensado primeiro para o celular (funciona igual no Android):

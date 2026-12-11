@@ -302,6 +302,121 @@
       .tile { width: 42px; height: 42px; font-size: 21px; }
       .leg-label { min-width: 0; width: 100%; }
     }
+
+    /* ===== Check das paradas e gamificação ===== */
+    .check {
+      margin-top: 12px; width: 100%; min-height: 46px; border: 0; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+      background: var(--fill); color: var(--ink);
+      -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+      transition: transform .15s ease, background .25s ease, color .25s ease;
+    }
+    .check:active { transform: scale(.97); }
+    .check-ico {
+      width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+      border: 2px solid var(--faint); font-size: 14px; color: transparent; transition: all .25s ease;
+    }
+    .stop.done .check { background: var(--accent-soft); color: var(--accent); }
+    .stop.done .check-ico { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .stop.done .card { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+    .stop.done { opacity: 1; }
+    .stop.done::before { background: var(--accent); border-color: var(--accent); }
+    .stop.done::after {
+      content: "✓"; position: absolute; left: -21px; top: 26px; width: 12px; height: 12px;
+      display: grid; place-items: center; font-size: 9px; font-weight: 800; color: var(--accent-ink);
+    }
+    .tile { position: relative; }
+    .stop.done .tile::after {
+      content: "✓"; position: absolute; right: -5px; bottom: -5px; width: 20px; height: 20px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 11px; font-weight: 800;
+      background: var(--accent); color: var(--accent-ink); border: 2px solid var(--card);
+    }
+    .stop.stamp .card { animation: stamp .55s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes stamp { 0% { transform: scale(1); } 35% { transform: scale(.96); } 100% { transform: scale(1); } }
+
+    /* Barra de XP no cartão de resumo */
+    .xp { margin-top: 12px; background: rgba(0,0,0,.16); border-radius: var(--r-sm); padding: 12px; }
+    .xp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; }
+    .xp-top b { font-size: 16px; }
+    .xp-num { font-variant-numeric: tabular-nums; opacity: .9; font-size: 13px; white-space: nowrap; }
+    .xp-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.18); margin-top: 8px; overflow: hidden; }
+    .xp-bar i {
+      display: block; height: 100%; width: 0; border-radius: inherit;
+      background: linear-gradient(90deg, #f2c04d, #ffe08a); box-shadow: 0 0 12px rgba(242,192,77,.7);
+      transition: width .9s cubic-bezier(.2,.9,.3,1);
+    }
+    .xp-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 13px; opacity: .92; gap: 8px; }
+    .xp-foot button {
+      font: inherit; font-size: 13px; font-weight: 600; color: #fff; background: rgba(255,255,255,.16);
+      border: 0; border-radius: 999px; padding: 5px 11px; cursor: pointer;
+    }
+    .xp-foot button[hidden] { display: none; }
+    .ach { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .ach span {
+      font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
+      background: rgba(255,255,255,.1); color: rgba(255,255,255,.55);
+      transition: background .3s ease, color .3s ease;
+    }
+    .ach span.on { background: #f2c04d; color: #3a2a00; }
+
+    /* Tela de "Atração confirmada" */
+    .lvl-overlay {
+      position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px;
+      background: rgba(0,0,0,.45);
+      -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%);
+      opacity: 0; transition: opacity .25s ease;
+    }
+    .lvl-overlay[hidden] { display: none; }
+    .lvl-overlay.show { opacity: 1; }
+    .lvl-card {
+      width: min(340px, 100%); text-align: center; color: var(--ink); background: var(--card);
+      border-radius: 28px; padding: 26px 22px 20px; box-shadow: 0 30px 80px rgba(0,0,0,.35);
+      transform: scale(.7) translateY(20px); opacity: 0;
+    }
+    .lvl-overlay.show .lvl-card { animation: pop .6s cubic-bezier(.2,1.5,.4,1) forwards; }
+    @keyframes pop { to { transform: none; opacity: 1; } }
+    .lvl-medal {
+      position: relative; width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 46px;
+      background: radial-gradient(circle at 35% 30%, #fff3c4, #f2c04d 60%, #c8901a);
+      box-shadow: 0 8px 24px rgba(200,144,26,.45), inset 0 -4px 0 rgba(0,0,0,.12);
+    }
+    .lvl-overlay.show .lvl-medal { animation: medal .9s cubic-bezier(.2,1.6,.4,1) .1s both; }
+    @keyframes medal { 0% { transform: scale(0) rotate(-30deg); } 100% { transform: none; } }
+    .lvl-medal::before, .lvl-medal::after {
+      content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 3px solid #f2c04d; opacity: 0;
+    }
+    .lvl-overlay.show .lvl-medal::before { animation: ring 1.2s ease-out .3s; }
+    .lvl-overlay.show .lvl-medal::after { animation: ring 1.2s ease-out .6s; }
+    @keyframes ring { 0% { transform: scale(.8); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+    .lvl-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+    .lvl-title { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-top: 4px; font-family: var(--font-display); }
+    .lvl-place { color: var(--muted); font-size: 15px; margin-top: 4px; }
+    .lvl-xp {
+      display: inline-block; margin-top: 14px; font-size: 18px; font-weight: 800; color: var(--accent);
+      background: var(--accent-soft); padding: 6px 14px; border-radius: 999px;
+    }
+    .lvl-overlay.show .lvl-xp { animation: xpUp .8s cubic-bezier(.2,1.6,.4,1) .35s both; }
+    @keyframes xpUp { 0% { transform: translateY(14px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+    .lvl-bar { height: 10px; border-radius: 999px; background: var(--fill); margin: 16px 0 6px; overflow: hidden; }
+    .lvl-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #f2c04d); transition: width 1s cubic-bezier(.2,.9,.3,1) .45s; }
+    .lvl-sub { font-size: 13px; color: var(--muted); }
+    .lvl-up { margin-top: 12px; font-size: 15px; font-weight: 700; color: var(--gold); }
+    .lvl-up:empty { display: none; }
+    .lvl-overlay.show .lvl-up:not(:empty) { animation: xpUp .7s cubic-bezier(.2,1.6,.4,1) .8s both; }
+    .lvl-btn {
+      margin-top: 18px; width: 100%; min-height: 48px; border: 0; border-radius: 14px; cursor: pointer;
+      font: inherit; font-size: 17px; font-weight: 700; background: var(--accent); color: var(--accent-ink);
+    }
+    .lvl-overlay.final .lvl-medal { width: 112px; height: 112px; font-size: 56px; }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 101; }
+    @media (prefers-reduced-motion: reduce) {
+      .lvl-overlay.show .lvl-card, .lvl-overlay.show .lvl-medal, .lvl-overlay.show .lvl-xp,
+      .lvl-overlay.show .lvl-up:not(:empty), .stop.stamp .card { animation: none; transform: none; opacity: 1; }
+      .lvl-medal::before, .lvl-medal::after { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
@@ -333,6 +448,12 @@
       <div class="stat"><b>3</b><span>restaurantes</span></div>
     </div>
     <div class="rain" role="note"><span class="i" aria-hidden="true">☔</span><span><b>Previsão de chuva:</b> levar guarda-chuva!</span></div>
+    <div class="xp" id="xp" aria-live="polite">
+      <div class="xp-top"><span>🏅 <b id="xp-level">Nível 1 · Turista</b></span><span class="xp-num" id="xp-num">0 / 1.100 XP</span></div>
+      <div class="xp-bar"><i id="xp-fill"></i></div>
+      <div class="xp-foot"><span id="xp-count">0 de 11 paradas · toque em “Estive aqui” em cada parada</span><button type="button" id="xp-reset" hidden>Recomeçar</button></div>
+      <div class="ach" id="ach"></div>
+    </div>
   </div>
 
   <nav class="segmented" aria-label="Seções">
@@ -349,7 +470,7 @@
 
     <ol class="timeline">
 
-      <li class="stop " data-start="11:00" data-end="11:45">
+      <li class="stop " data-id="s1" data-start="11:00" data-end="11:45">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">⛪</div>
@@ -361,6 +482,7 @@
           </div>
           <ul class="notes"><li>Mausoléu da família real (só tem escravocrata morto)</li></ul>
           <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60+-+Centro%2C+Petr%C3%B3polis+-+RJ%2C+25685-300" target="_blank" rel="noopener">📍 R. São Pedro de Alcântara, 60 – Centro</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -372,7 +494,7 @@
         </div>
       </li>
 
-      <li class="stop " data-start="11:50" data-end="13:15">
+      <li class="stop " data-id="s2" data-start="11:50" data-end="13:15">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">🏛️</div>
@@ -385,6 +507,7 @@
           <div class="chips"><span class="chip">R$10 · dinheiro ou PIX</span><span class="chip warn">Comprar ingresso do Som e Luz</span></div>
           <ul class="notes"><li>Talvez não dê tempo de ver o espetáculo “Som e Luz”</li></ul>
           <div class="actions"><a class="pill" href="https://museuimperial.museus.gov.br/organize-sua-visita/" target="_blank" rel="noopener">🎟️ Bilheteria</a><a class="pill" href="https://museuimperial.museus.gov.br/museu-imperial-retoma-espetaculo-som-e-luz-no-dia-5-de-novembro/" target="_blank" rel="noopener">✨ Espetáculo Som e Luz</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -398,7 +521,7 @@
         </div>
       </li>
 
-      <li class="stop meal" data-start="13:20" data-end="14:30">
+      <li class="stop meal" data-id="s3" data-start="13:20" data-end="14:30">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">🍽️</div>
@@ -410,6 +533,7 @@
           </div>
           <ul class="notes"><li><b>Restaurante do Ton</b>: $$$$$$ · lugar instagramável</li><li><b>Casa D’Angelo</b>: $$$ · mais em conta</li></ul>
           <div class="actions"><a class="pill" href="#restaurantes">Ver os restaurantes</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -423,7 +547,7 @@
         </div>
       </li>
 
-      <li class="stop " data-start="14:30" data-end="14:50">
+      <li class="stop " data-id="s4" data-start="14:30" data-end="14:50">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">🛍️</div>
@@ -436,6 +560,7 @@
           <div class="chips"><span class="chip">Praça da Liberdade</span></div>
           <ul class="notes"><li>Feirinha de rua na praça com produtos para turista, principalmente roupas</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/feiraerrejota/" target="_blank" rel="noopener">📷 @feiraerrejota</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -447,7 +572,7 @@
         </div>
       </li>
 
-      <li class="stop " data-start="14:50" data-end="15:40">
+      <li class="stop " data-id="s5" data-start="14:50" data-end="15:40">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">✈️</div>
@@ -459,6 +584,7 @@
           </div>
           <ul class="notes"><li>Você toparia ir de novo?</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/casasantosdumont/" target="_blank" rel="noopener">📷 @casasantosdumont</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -472,7 +598,7 @@
         </div>
       </li>
 
-      <li class="stop xmas" data-start="16:35" data-end="17:10">
+      <li class="stop xmas" data-id="s6" data-start="16:35" data-end="17:10">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">🎄</div>
@@ -484,6 +610,7 @@
           </div>
           <ul class="notes"><li>Rua decorada com decorações de Natal + pessoas vestidas com roupas natalinas</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/rua16demarco" target="_blank" rel="noopener">📷 @rua16demarco</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -494,7 +621,7 @@
         </div>
       </li>
 
-      <li class="stop xmas" data-start="17:10" data-end="17:30">
+      <li class="stop xmas" data-id="s7" data-start="17:10" data-end="17:30">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">🍺</div>
@@ -506,6 +633,7 @@
           </div>
           <ul class="notes"><li>Natal Cervejeiro: mais uma feira com comida e artigos locais, mas com foco gastronômico em culinária alemã</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/feiradeguste" target="_blank" rel="noopener">📷 @feiradeguste</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -517,7 +645,7 @@
         </div>
       </li>
 
-      <li class="stop xmas" data-start="17:30" data-end="18:15">
+      <li class="stop xmas" data-id="s8" data-start="17:30" data-end="18:15">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">✨</div>
@@ -529,6 +657,7 @@
           </div>
           <div class="chips"><span class="chip ok">Grátis</span></div>
           <div class="actions"><a class="pill" href="https://www.instagram.com/natal_imperial/" target="_blank" rel="noopener">📷 @natal_imperial</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -540,7 +669,7 @@
         </div>
       </li>
 
-      <li class="stop meal" data-start="18:15" data-end="19:00">
+      <li class="stop meal" data-id="s9" data-start="18:15" data-end="19:00">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">🍝</div>
@@ -552,6 +681,7 @@
           </div>
           <ul class="notes"><li>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton</li></ul>
           <div class="actions"><a class="pill" href="#r-giulietta">Ver o restaurante</a></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -565,7 +695,7 @@
         </div>
       </li>
 
-      <li class="stop xmas" data-start="19:00" data-end="19:45">
+      <li class="stop xmas" data-id="s10" data-start="19:00" data-end="19:45">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">🎻</div>
@@ -576,10 +706,11 @@
             <span class="badge" hidden></span>
           </div>
           <div class="chips"><span class="chip ok">Camerata: grátis</span><span class="chip">Som e Luz: R$20</span></div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
-      <li class="stop end" data-start="19:45" data-end="20:00">
+      <li class="stop end" data-id="s11" data-start="19:45" data-end="20:00">
         <div class="card">
           <div class="stop-head">
             <div class="tile" aria-hidden="true">👋</div>
@@ -589,6 +720,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
       </li>
 
@@ -696,6 +828,22 @@
 
 </main>
 
+
+<div class="lvl-overlay" id="lvl" hidden role="dialog" aria-modal="true" aria-labelledby="lvl-title">
+  <div class="lvl-card">
+    <div class="lvl-medal" id="lvl-medal" aria-hidden="true">⭐</div>
+    <div class="lvl-eyebrow" id="lvl-eyebrow">Fase 1 de 11 concluída</div>
+    <div class="lvl-title" id="lvl-title">Atração confirmada!</div>
+    <div class="lvl-place" id="lvl-place"></div>
+    <div class="lvl-xp" id="lvl-xp">+100 XP</div>
+    <div class="lvl-bar"><i id="lvl-fill"></i></div>
+    <div class="lvl-sub" id="lvl-sub"></div>
+    <div class="lvl-up" id="lvl-up"></div>
+    <button type="button" class="lvl-btn" id="lvl-btn">Continuar</button>
+  </div>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
 <nav class="tabbar" aria-label="Atalhos">
   <div class="tabbar-inner">
     <a class="tab on" href="#roteiro" data-sec="roteiro"><span class="ico" aria-hidden="true">🗓️</span>Roteiro</a>
@@ -802,6 +950,185 @@
     tab.addEventListener('click', function () {
       alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
+  })();
+
+
+  // ===== CHECK DAS PARADAS + GAMIFICAÇÃO =====
+  // Os checks ficam salvos neste aparelho (localStorage) e voltam ao abrir o site de novo.
+  (function () {
+    var KEY = 'petropolis-1212-checks';
+    var XP = 100;
+    var NIVEIS = [
+      [0, 'Turista'], [1, 'Explorador'], [3, 'Historiador'], [5, 'Andarilho da Serra'],
+      [7, 'Espírito de Natal'], [9, 'Nobre do Império'], [11, 'Lenda de Petrópolis']
+    ];
+    var CONQUISTAS = [
+      { nome: '👑 Manhã imperial', ids: ['s1', 's2'] },
+      { nome: '🍝 Bom de garfo', ids: ['s3', 's9'] },
+      { nome: '🎄 Espírito natalino', ids: ['s6', 's7', 's8', 's10'] },
+      { nome: '🏆 Passeio completo', ids: null }
+    ];
+    var stops = Array.prototype.slice.call(document.querySelectorAll('.stop[data-id]'));
+    var TOTAL = stops.length;
+    var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function ler() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+    function salvar(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+    var estado = ler();
+
+    function qtd(s) { return Object.keys(s).filter(function (k) { return s[k]; }).length; }
+    function nivel(n) { var i = 0; NIVEIS.forEach(function (lv, j) { if (n >= lv[0]) i = j; }); return i; }
+    function hora(ts) {
+      return new Date(ts).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    }
+    function temConquista(c, s) {
+      var ids = c.ids || stops.map(function (li) { return li.getAttribute('data-id'); });
+      return ids.every(function (id) { return s[id]; });
+    }
+    function fmt(n) { return n.toLocaleString('pt-BR'); }
+
+    var ach = document.getElementById('ach');
+    CONQUISTAS.forEach(function (c) { var sp = document.createElement('span'); sp.textContent = c.nome; ach.appendChild(sp); });
+
+    function render() {
+      var n = qtd(estado), lv = nivel(n);
+      stops.forEach(function (li) {
+        var id = li.getAttribute('data-id'), ts = estado[id];
+        var b = li.querySelector('.check');
+        li.classList.toggle('done', !!ts);
+        b.setAttribute('aria-pressed', ts ? 'true' : 'false');
+        b.querySelector('.check-txt').textContent = ts ? 'Confirmado às ' + hora(ts) : 'Estive aqui';
+      });
+      document.getElementById('xp-level').textContent = 'Nível ' + (lv + 1) + ' · ' + NIVEIS[lv][1];
+      document.getElementById('xp-num').textContent = fmt(n * XP) + ' / ' + fmt(TOTAL * XP) + ' XP';
+      document.getElementById('xp-fill').style.width = (n / TOTAL * 100) + '%';
+      var prox = NIVEIS[lv + 1];
+      document.getElementById('xp-count').textContent = n + ' de ' + TOTAL + ' paradas' +
+        (prox ? ' · faltam ' + (prox[0] - n) + ' para ' + prox[1] : ' · tudo confirmado!');
+      if (n === 0) document.getElementById('xp-count').textContent = '0 de ' + TOTAL + ' paradas · toque em “Estive aqui” em cada parada';
+      document.getElementById('xp-reset').hidden = n === 0;
+      Array.prototype.forEach.call(ach.children, function (sp, i) { sp.classList.toggle('on', temConquista(CONQUISTAS[i], estado)); });
+    }
+
+    // ---- som curtinho de "fase concluída" (só toca se o celular não estiver no silencioso) ----
+    var audio = null;
+    function tocar(final) {
+      try {
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        var notas = final ? [523, 659, 784, 1047, 1319] : [659, 784, 1047];
+        notas.forEach(function (f, i) {
+          var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * 0.09;
+          o.type = 'triangle'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+          o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + 0.4);
+        });
+      } catch (e) {}
+    }
+
+    // ---- confete ----
+    var cv = document.getElementById('confetti'), ctx = cv.getContext && cv.getContext('2d'), pecas = [], rodando = false;
+    function confete(qt) {
+      if (calmo || !ctx) return;
+      var dpr = window.devicePixelRatio || 1;
+      cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var cores = ['#f2c04d', '#34c78f', '#0d5c46', '#ff6b5b', '#ffffff', '#7aa7ff'];
+      for (var i = 0; i < qt; i++) {
+        var lado = i % 2 ? 1 : -1;
+        pecas.push({
+          x: innerWidth / 2 + lado * innerWidth * 0.1, y: innerHeight * 0.42,
+          vx: lado * (2 + Math.random() * 7) * (Math.random() < .3 ? -1 : 1), vy: -(7 + Math.random() * 9),
+          w: 6 + Math.random() * 6, h: 8 + Math.random() * 8, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+          c: cores[i % cores.length], vida: 0
+        });
+      }
+      if (!rodando) { rodando = true; requestAnimationFrame(quadro); }
+    }
+    function quadro() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      pecas = pecas.filter(function (p) { return p.y < innerHeight + 40 && p.vida < 260; });
+      pecas.forEach(function (p) {
+        p.vida++; p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
+        ctx.restore();
+      });
+      if (pecas.length) requestAnimationFrame(quadro); else { rodando = false; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+
+    // ---- tela de "Atração confirmada" ----
+    var ov = document.getElementById('lvl'), timer = null;
+    function fechar() {
+      clearTimeout(timer);
+      ov.classList.remove('show');
+      setTimeout(function () { ov.hidden = true; ov.classList.remove('final'); }, 250);
+    }
+    function celebrar(li, antes, depois) {
+      var final = depois === TOTAL;
+      var subiu = nivel(depois) > nivel(antes);
+      var novasConq = CONQUISTAS.filter(function (c) {
+        var s0 = {}; Object.keys(estado).forEach(function (k) { s0[k] = estado[k]; });
+        s0[li.getAttribute('data-id')] = 0;
+        return c.ids && temConquista(c, estado) && !temConquista(c, s0);
+      });
+      document.getElementById('lvl-medal').textContent = final ? '🏆' : li.querySelector('.tile').textContent.trim();
+      document.getElementById('lvl-eyebrow').textContent = final ? 'Todas as fases concluídas' : 'Fase ' + depois + ' de ' + TOTAL + ' concluída';
+      document.getElementById('lvl-title').textContent = final ? 'Passeio completo!' : 'Atração confirmada!';
+      document.getElementById('lvl-place').textContent = li.querySelector('h3').textContent;
+      document.getElementById('lvl-xp').textContent = '+' + XP + ' XP';
+      document.getElementById('lvl-sub').textContent = fmt(depois * XP) + ' de ' + fmt(TOTAL * XP) + ' XP';
+      var up = [];
+      if (subiu) up.push('⭐ Subiu de nível: ' + NIVEIS[nivel(depois)][1] + '!');
+      novasConq.forEach(function (c) { up.push('Conquista desbloqueada: ' + c.nome); });
+      if (final) up = ['🏆 Você é uma Lenda de Petrópolis! Feliz Natal!'];
+      document.getElementById('lvl-up').textContent = up.join(' · ');
+      document.getElementById('lvl-btn').textContent = final ? 'Comemorar 🎉' : 'Continuar';
+      var fill = document.getElementById('lvl-fill');
+      fill.style.transition = 'none'; fill.style.width = (antes / TOTAL * 100) + '%';
+      ov.classList.toggle('final', final);
+      ov.hidden = false;
+      void ov.offsetWidth;
+      fill.style.transition = ''; ov.classList.add('show');
+      requestAnimationFrame(function () { fill.style.width = (depois / TOTAL * 100) + '%'; });
+      tocar(final || subiu);
+      if (navigator.vibrate) navigator.vibrate(final ? [40, 60, 40, 60, 120] : [30, 40, 60]);
+      confete(final ? 220 : (subiu ? 150 : 90));
+      if (final) { setTimeout(function () { confete(160); }, 700); setTimeout(function () { confete(160); }, 1400); }
+      clearTimeout(timer);
+      if (!final && !up.length) timer = setTimeout(fechar, 3800);
+      document.getElementById('lvl-btn').focus({ preventScroll: true });
+    }
+    document.getElementById('lvl-btn').addEventListener('click', function () {
+      if (ov.classList.contains('final')) confete(180);
+      fechar();
+    });
+    ov.addEventListener('click', function (e) { if (e.target === ov) fechar(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !ov.hidden) fechar(); });
+
+    // ---- botões ----
+    stops.forEach(function (li) {
+      li.querySelector('.check').addEventListener('click', function () {
+        var id = li.getAttribute('data-id');
+        if (estado[id]) {
+          if (!confirm('Desmarcar “' + li.querySelector('h3').textContent + '”?')) return;
+          delete estado[id]; salvar(estado); render(); return;
+        }
+        var antes = qtd(estado);
+        estado[id] = Date.now(); salvar(estado); render();
+        li.classList.remove('stamp'); void li.offsetWidth; li.classList.add('stamp');
+        celebrar(li, antes, antes + 1);
+      });
+    });
+    document.getElementById('xp-reset').addEventListener('click', function () {
+      if (!confirm('Apagar todos os checks e recomeçar do nível 1?')) return;
+      estado = {}; salvar(estado); render();
+    });
+
+    // Atualiza na hora se o site estiver aberto em outra aba deste aparelho, e ao voltar para o site.
+    window.addEventListener('storage', function (e) { if (e.key === KEY) { estado = ler(); render(); } });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { estado = ler(); render(); } });
+
+    render();
   })();
 
   // Carrega o script oficial do Instagram só se houver algum post incorporado.
