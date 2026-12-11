@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petrópolis · Sábado 12/12</title>
+  <meta name="description" content="Roteiro de um dia em Petrópolis no sábado, 12/12, das 11h às 20h: museus, Natal, feiras e restaurantes.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --card: #ffffff;
+      --ink: #1f2a24;
+      --muted: #5d6b63;
+      --line: #e4ddd0;
+      --green: #1f5c45;
+      --green-soft: #e3efe8;
+      --red: #b3362b;
+      --red-soft: #f8e4e1;
+      --gold: #c79a3b;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--green); }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; line-height: 1.2; margin: 0; }
+
+    /* Cabeçalho */
+    .hero {
+      background: linear-gradient(160deg, #173f31 0%, #1f5c45 55%, #2b7458 100%);
+      color: #fff;
+      padding: 56px 20px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦";
+      position: absolute; left: 0; right: 0; bottom: 14px;
+      color: rgba(255,255,255,.25); letter-spacing: .6em; font-size: 12px;
+    }
+    .hero .eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; background: rgba(255,255,255,.14);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(34px, 8vw, 56px); }
+    .hero p { margin: 12px auto 0; max-width: 520px; color: rgba(255,255,255,.85); }
+    .hero nav { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .hero nav a {
+      color: #fff; text-decoration: none; font-weight: 500; font-size: 15px;
+      border: 1px solid rgba(255,255,255,.4); padding: 9px 16px; border-radius: 999px;
+    }
+    .hero nav a:hover { background: rgba(255,255,255,.12); }
+
+    main { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+
+    /* Aviso de chuva */
+    .rain {
+      margin: -36px 0 36px; position: relative; z-index: 1;
+      background: var(--card); border-radius: var(--radius);
+      border-left: 6px solid #3d6fb6;
+      padding: 16px 20px; display: flex; gap: 14px; align-items: center;
+      box-shadow: 0 8px 24px rgba(31,42,36,.10);
+    }
+    .rain .icon { font-size: 30px; }
+    .rain strong { display: block; font-size: 17px; }
+    .rain span { color: var(--muted); font-size: 15px; }
+
+    section { margin-top: 44px; }
+    .section-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+    .section-title h2 { font-size: 28px; }
+    .section-title small { color: var(--muted); }
+
+    /* Linha do tempo */
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline::before {
+      content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px;
+      width: 2px; background: var(--line);
+    }
+    .stop { position: relative; padding-left: 46px; margin-bottom: 18px; }
+    .stop::before {
+      content: ""; position: absolute; left: 8px; top: 20px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--card); border: 3px solid var(--green);
+    }
+    .stop.meal::before { border-color: var(--red); }
+    .stop.xmas::before { border-color: var(--gold); }
+    .stop.end::before { background: var(--green); }
+    .stop .box {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .time {
+      display: inline-block; font-size: 13px; font-weight: 600;
+      color: var(--green); background: var(--green-soft);
+      padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .meal .time { color: var(--red); background: var(--red-soft); }
+    .xmas .time { color: #8a6514; background: #f6ecd5; }
+    .stop h3 { font-size: 20px; }
+    .stop ul { margin: 8px 0 0; padding-left: 20px; }
+    .stop li { margin: 3px 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      font-size: 13px; font-weight: 500; padding: 3px 10px; border-radius: 8px;
+      background: #f1ede5; color: var(--ink);
+    }
+    .tag.free { background: var(--green-soft); color: var(--green); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; text-decoration: none;
+      padding: 7px 12px; border-radius: 10px;
+      border: 1px solid var(--line); color: var(--ink); background: #fbfaf7;
+    }
+    .btn:hover { border-color: var(--green); color: var(--green); }
+    .gap-note {
+      margin: 0 0 18px 46px; color: var(--muted); font-size: 14px; font-style: italic;
+    }
+
+    /* Restaurantes */
+    .restaurants { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .rest {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .rest .photo {
+      aspect-ratio: 4 / 3; background: #ece6da; position: relative; overflow: hidden;
+    }
+    .rest .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rest .photo .credit {
+      position: absolute; right: 8px; bottom: 8px; font-size: 11px;
+      background: rgba(0,0,0,.55); color: #fff; padding: 2px 8px; border-radius: 6px;
+      text-decoration: none;
+    }
+    .placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px; text-align: center;
+      color: #fff; padding: 16px; text-decoration: none;
+    }
+    .placeholder .mono { font-family: "Fraunces", Georgia, serif; font-size: 52px; line-height: 1; }
+    .placeholder .hint { font-size: 13px; opacity: .9; }
+    .img-failed img, .img-failed .credit { display: none; }
+    .img-failed { background: linear-gradient(140deg, #5a3b2e, #a07a4f); }
+    .ph-dangelo { background: linear-gradient(140deg, #8c3a2b, #c4673f); }
+    .ph-giulietta { background: linear-gradient(140deg, #2f4a3a, #6b8f5e); }
+    .rest .photo .instagram-media { margin: 0 !important; min-width: 0 !important; width: 100% !important; border: 0 !important; border-radius: 0 !important; }
+    .rest .photo.embed { aspect-ratio: auto; min-height: 260px; }
+    .rest .photo.embed .placeholder { min-height: 260px; }
+    .rest .src { font-size: 12px; color: var(--muted); }
+    .rest .src a { color: inherit; }
+    .rest .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .rest .when { font-size: 13px; font-weight: 600; color: var(--red); text-transform: uppercase; letter-spacing: .04em; }
+    .rest h3 { font-size: 21px; }
+    .price { font-weight: 600; color: var(--gold); letter-spacing: .05em; }
+    .rest p { margin: 0; color: var(--muted); font-size: 15px; }
+    .rest .links { margin-top: auto; padding-top: 10px; }
+    .btn.ig {
+      background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
+      color: #fff; border: none;
+    }
+    .btn.ig:hover { color: #fff; opacity: .92; }
+
+    footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 40px; }
+
+    @media (max-width: 480px) {
+      .hero { padding: 44px 16px 64px; }
+      .stop { padding-left: 40px; }
+      .gap-note { margin-left: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="eyebrow">🎄 Bate-volta de Natal</span>
+  <h1>Petrópolis</h1>
+  <p>Sábado, 12 de dezembro · das 11h às 20h</p>
+  <nav>
+    <a href="#roteiro">Roteiro</a>
+    <a href="#restaurantes">Restaurantes</a>
+  </nav>
+</header>
+
+<main>
+
+  <div class="rain" role="note">
+    <div class="icon" aria-hidden="true">☔</div>
+    <div>
+      <strong>Previsão de chuva: levar guarda-chuva!</strong>
+    </div>
+  </div>
+
+  <section id="roteiro">
+    <div class="section-title">
+      <h2>Roteiro</h2>
+      <small>11 paradas</small>
+    </div>
+
+    <ol class="timeline">
+
+      <li class="stop">
+        <div class="box">
+          <span class="time">11:00 – 11:45</span>
+          <h3>Catedral São Pedro de Alcântara</h3>
+          <ul>
+            <li>Mausoléu da família real (só tem escravocrata morto)</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60+-+Centro%2C+Petr%C3%B3polis+-+RJ%2C+25685-300" target="_blank" rel="noopener">📍 R. São Pedro de Alcântara, 60 – Centro</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop">
+        <div class="box">
+          <span class="time">11:50 – 13:15</span>
+          <h3>Museu Imperial</h3>
+          <div class="tags">
+            <span class="tag">R$10 · dinheiro ou PIX</span>
+            <span class="tag">Comprar ingresso do Som e Luz</span>
+          </div>
+          <ul>
+            <li>Talvez não dê tempo de ver o espetáculo “Som e Luz”</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="https://museuimperial.museus.gov.br/organize-sua-visita/" target="_blank" rel="noopener">🎟️ Bilheteria</a>
+            <a class="btn" href="https://museuimperial.museus.gov.br/museu-imperial-retoma-espetaculo-som-e-luz-no-dia-5-de-novembro/" target="_blank" rel="noopener">✨ Espetáculo Som e Luz</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop meal">
+        <div class="box">
+          <span class="time">13:20 – 14:30</span>
+          <h3>Almoço: Restaurante do Ton ou Casa D’Angelo</h3>
+          <ul>
+            <li><strong>Restaurante do Ton</strong>: $$$$$$ · lugar instagramável</li>
+            <li><strong>Casa D’Angelo</strong>: $$$ · mais em conta</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="#restaurantes">🍽️ Ver os restaurantes</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop">
+        <div class="box">
+          <span class="time">14:30 – 14:50</span>
+          <h3>Av. Koeler + Feira Errejota</h3>
+          <div class="tags"><span class="tag">Praça da Liberdade</span></div>
+          <ul>
+            <li>Feirinha de rua na praça com produtos para turista, principalmente roupas</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="https://www.instagram.com/feiraerrejota/" target="_blank" rel="noopener">📷 @feiraerrejota</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop">
+        <div class="box">
+          <span class="time">14:50 – 15:40</span>
+          <h3>Casa de Santos Dumont</h3>
+          <ul>
+            <li>Você toparia ir de novo?</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="https://www.instagram.com/casasantosdumont/" target="_blank" rel="noopener">📷 @casasantosdumont</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="gap-note">15:40 – 16:35 · tempo livre</li>
+
+      <li class="stop xmas">
+        <div class="box">
+          <span class="time">16:35 – 17:10</span>
+          <h3>Natal Encantado da Rua 16</h3>
+          <ul>
+            <li>Rua decorada com decorações de Natal + pessoas vestidas com roupas natalinas</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="https://www.instagram.com/rua16demarco" target="_blank" rel="noopener">📷 @rua16demarco</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop xmas">
+        <div class="box">
+          <span class="time">17:10 – 17:30</span>
+          <h3>Natal Cervejeiro (Praça da Águia) + Feira Trama (Bohemia)</h3>
+          <ul>
+            <li>Natal Cervejeiro: mais uma feira com comida e artigos locais, mas com foco gastronômico em culinária alemã</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="https://www.instagram.com/feiradeguste" target="_blank" rel="noopener">📷 @feiradeguste</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop xmas">
+        <div class="box">
+          <span class="time">17:30 – 18:15</span>
+          <h3>Palácio de Cristal · Natal Imperial</h3>
+          <div class="tags"><span class="tag free">Grátis</span></div>
+          <div class="links">
+            <a class="btn" href="https://www.instagram.com/natal_imperial/" target="_blank" rel="noopener">📷 @natal_imperial</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop meal">
+        <div class="box">
+          <span class="time">18:15 – 19:00</span>
+          <h3>Jantar: Cantina Giulietta</h3>
+          <ul>
+            <li>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton</li>
+          </ul>
+          <div class="links">
+            <a class="btn" href="#restaurantes">🍽️ Ver os restaurantes</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop xmas">
+        <div class="box">
+          <span class="time">19:00 – 19:45</span>
+          <h3>Show: Camerata no Palácio de Cristal ou Som e Luz no Museu Imperial</h3>
+          <div class="tags">
+            <span class="tag free">Camerata: grátis</span>
+            <span class="tag">Som e Luz: R$20</span>
+          </div>
+        </div>
+      </li>
+
+      <li class="stop end">
+        <div class="box">
+          <span class="time">19:45 – 20:00</span>
+          <h3>Saída</h3>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <section id="restaurantes">
+    <div class="section-title">
+      <h2>Restaurantes</h2>
+      <small>almoço e jantar</small>
+    </div>
+
+    <!--
+      Para trocar uma foto pelo post oficial do Instagram, substitua o conteúdo
+      da <div class="photo"> por:
+        <blockquote class="instagram-media" data-instgrm-permalink="LINK_DO_POST" data-instgrm-version="14"></blockquote>
+      O script do Instagram no fim da página já cuida do resto.
+    -->
+    <div class="restaurants">
+
+      <article class="rest">
+        <div class="photo">
+          <img src="https://xhqzakikatookphvjewy.supabase.co/storage/v1/object/public/site-media/uploads/2026/09/35c336ab-d909-40dc-87cf-bb2d3644f76b.webp"
+               alt="Salão do Restaurante do Ton em Petrópolis" loading="lazy"
+               onerror="this.parentElement.classList.add('img-failed')">
+          <a class="credit" href="https://www.browniedoton.com.br/restaurante" target="_blank" rel="noopener">Foto: Restaurante do Ton</a>
+        </div>
+        <div class="body">
+          <span class="when">Almoço · opção 1</span>
+          <h3>Restaurante do Ton</h3>
+          <span class="price">$$$$$$</span>
+          <p>Lugar instagramável. Fica na Rua da Imperatriz, 242, ao lado do Museu Imperial.</p>
+          <div class="links">
+            <a class="btn ig" href="https://www.instagram.com/restaurantedoton/" target="_blank" rel="noopener">📷 Instagram</a>
+            <a class="btn" href="https://www.browniedoton.com.br/restaurante" target="_blank" rel="noopener">Mais informações</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rest">
+        <div class="photo embed">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfiIds2m_tL/" data-instgrm-version="14">
+            <a class="placeholder ph-dangelo" href="https://www.instagram.com/p/DfiIds2m_tL/" target="_blank" rel="noopener">
+              <span class="mono">D’A</span>
+              <span class="hint">Ver post no Instagram</span>
+            </a>
+          </blockquote>
+        </div>
+        <div class="body">
+          <span class="when">Almoço · opção 2</span>
+          <h3>Casa D’Angelo</h3>
+          <span class="price">$$$</span>
+          <p>Mais em conta. Fica na Rua do Imperador, 700, no Centro.</p>
+          <span class="src">Foto: <a href="https://www.instagram.com/p/DfiIds2m_tL/" target="_blank" rel="noopener">post de @casa.dangelo</a>, 9 nov 2026</span>
+          <div class="links">
+            <a class="btn ig" href="https://www.instagram.com/casa.dangelo/" target="_blank" rel="noopener">📷 Instagram</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+D%27Angelo+Rua+do+Imperador+700+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="rest">
+        <div class="photo embed">
+          <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgdSQAey88J/" data-instgrm-version="14">
+            <a class="placeholder ph-giulietta" href="https://www.instagram.com/p/DgdSQAey88J/" target="_blank" rel="noopener">
+              <span class="mono">G</span>
+              <span class="hint">Ver post no Instagram</span>
+            </a>
+          </blockquote>
+        </div>
+        <div class="body">
+          <span class="when">Jantar</span>
+          <h3>Cantina Giulietta</h3>
+          <p>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton. Fica em frente ao Palácio de Cristal.</p>
+          <span class="src">Foto: <a href="https://www.instagram.com/p/DgdSQAey88J/" target="_blank" rel="noopener">post de @cantinagiulietta</a>, 2 dez 2026</span>
+          <div class="links">
+            <a class="btn ig" href="https://www.instagram.com/cantinagiulietta/" target="_blank" rel="noopener">📷 Instagram</a>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Cantina+Giulietta+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Mapa</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Bom passeio! 🎄 Horários e preços podem mudar, então vale confirmar antes de sair.
+</footer>
+
+<script>
+  // Carrega o script oficial do Instagram só se houver algum post incorporado.
+  if (document.querySelector('.instagram-media')) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.instagram.com/embed.js';
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
