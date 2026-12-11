@@ -41,6 +41,18 @@ Cada restaurante tem um espaço "Cardápio". Para colocar fotos, envie as imagen
 
 No celular, tocar numa foto abre ela em tela cheia, com zoom. O Restaurante do Ton também tem um link para o cardápio oficial on-line.
 
+## Onde comer (segunda aba)
+
+A aba **Onde comer** lista 16 restaurantes do centro em três faixas de preço:
+
+- **$ Barato** (até uns R$ 40 por pessoa): self-services por quilo e de preço fixo com duas carnes, quase todos na Rua do Imperador.
+- **$$ Intermediário** (R$ 40 a R$ 100): Tradição Imperial, Soberano Grill, Casa Pellegrini, Casa D'Angelo e Massas Luigi.
+- **$$$ Caro** (a partir de R$ 100): Restaurante do Ton, Churrascaria Majórica, Imperatriz Leopoldina e Cantina Giulietta.
+
+Cada cartão mostra preço, nota no Google, horário de sábado, Instagram (quando confirmado), cardápio, tempo a pé e de carro saindo do Museu Imperial e se vale ir a pé. Os botões no topo filtram por faixa.
+
+Preços e horários vêm do Google e de avaliações, conferidos em 11/12/2026. Os que vêm de avaliações são aproximados. Para mudar a lista, edite `comer.py` no gerador.
+
 ## Check das paradas (modo jogo)
 
 - Cada parada do roteiro tem um botão **Estive aqui**. Ao tocar, aparece a tela **Atração confirmada!** com confete, **+100 XP** e a barra de progresso.

@@ -121,7 +121,7 @@
 
     /* Controle segmentado */
     .segmented {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; padding: 2px;
       background: var(--fill); border-radius: 10px; margin: 18px 0 6px;
     }
     .segmented a {
@@ -279,7 +279,7 @@
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
       display: flex; justify-content: center;
     }
-    .tabbar-inner { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 420px; }
+    .tabbar-inner { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; max-width: 460px; }
     .tab {
       display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 48px; justify-content: center;
       font-size: 11px; font-weight: 600; color: var(--muted); border: 0; background: none; font-family: inherit; cursor: pointer;
@@ -293,7 +293,7 @@
       .restaurants { grid-template-columns: 1fr 1fr; }
       .rest:last-child { grid-column: 1 / -1; }
       .tabbar { left: 50%; right: auto; bottom: 18px; transform: translateX(-50%); border: .5px solid var(--sep); border-radius: 999px; padding: 4px 10px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
-      .tabbar-inner { width: 360px; }
+      .tabbar-inner { width: 440px; }
     }
     @media (max-width: 360px) {
       main { padding-left: 12px; padding-right: 12px; }
@@ -417,6 +417,44 @@
       .lvl-medal::before, .lvl-medal::after { display: none; }
     }
 
+
+    /* ===== Onde comer ===== */
+    #comer { display: none; }
+    body.v-comer #comer { display: block; }
+    body.v-comer #roteiro, body.v-comer #restaurantes, body.v-comer .summary { display: none; }
+    .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 14px; position: sticky; top: calc(env(safe-area-inset-top) + 48px); z-index: 5; padding: 6px 0; background: var(--bg); }
+    .filter { border: 0; font-family: inherit; font-size: 13px; font-weight: 600; min-height: 38px; border-radius: 999px; background: var(--fill); color: var(--ink); cursor: pointer; padding: 0 6px; }
+    .filter.on { background: var(--ink); color: var(--bg); }
+    .eat-group { margin-bottom: 22px; }
+    .eat-group[hidden] { display: none; }
+    .eat-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 4px; margin: 4px 0 10px; }
+    .eat-group-head h3 { font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+    .eat-group-head small { color: var(--muted); font-size: 13px; text-align: right; }
+    .eat-group-head .sign { display: inline-block; min-width: 34px; text-align: center; font-size: 13px; padding: 3px 8px; border-radius: 999px; vertical-align: 3px; }
+    .eat-group-head.barato .sign { background: var(--accent-soft); color: var(--accent); }
+    .eat-group-head.medio .sign { background: var(--gold-soft); color: var(--gold); }
+    .eat-group-head.caro .sign { background: var(--red-soft); color: var(--red); }
+    .eat { background: var(--card); border-radius: var(--r-lg); padding: 14px; box-shadow: var(--shadow); margin-bottom: 10px; border-left: 4px solid var(--accent); }
+    .eat.medio { border-left-color: var(--gold); }
+    .eat.caro { border-left-color: var(--red); }
+    .eat-top { display: flex; gap: 10px; align-items: flex-start; }
+    .eat-name { flex: 1; min-width: 0; }
+    .eat h3 { font-size: 17px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+    .eat-kind { font-size: 13px; color: var(--muted); }
+    .eat-tag { flex: none; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); }
+    .eat-price { margin: 8px 0 0; font-size: 15px; }
+    .eat-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--ink); }
+    .eat-facts small, .eat-move small { color: var(--muted); }
+    .eat-move { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+    .eat-move .mv { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--fill); }
+    .verdict { font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+    .verdict.pe { background: var(--accent-soft); color: var(--accent); }
+    .verdict.talvez { background: var(--gold-soft); color: var(--gold); }
+    .verdict.carro { background: var(--red-soft); color: var(--red); }
+    .eat-addr { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .eat .actions { margin-top: 10px; }
+    .pill.off { color: var(--muted); font-weight: 500; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       * { transition: none !important; }
@@ -459,6 +497,7 @@
   <nav class="segmented" aria-label="Seções">
     <a href="#roteiro" class="on" data-sec="roteiro">Roteiro</a>
     <a href="#restaurantes" data-sec="restaurantes">Restaurantes</a>
+    <a href="#comer" data-sec="comer">Onde comer</a>
   </nav>
 
   <section id="roteiro">
@@ -822,6 +861,381 @@
     </div>
   </section>
 
+  <section id="comer">
+    <div class="section-head">
+      <h2>Onde comer</h2>
+      <small>16 lugares no centro</small>
+    </div>
+    <p class="section-note">Restaurantes do centro em três faixas de preço, com self-services por quilo e de preço fixo com duas carnes. O tempo é a pé e de carro saindo do Museu Imperial, pelo Google Maps. Preços e horários do Google e de avaliações, conferidos em 11/12/2026; os de avaliações são aproximados e podem ter subido. No sábado antes do Natal o centro costuma lotar, então de carro conte também o tempo de achar vaga.</p>
+    <div class="filters" role="group" aria-label="Filtrar por preço">
+      <button type="button" class="filter on" data-f="todos">Todos</button>
+      <button type="button" class="filter" data-f="barato">$ Barato</button>
+      <button type="button" class="filter" data-f="medio">$$ Interm.</button>
+      <button type="button" class="filter" data-f="caro">$$$ Caro</button>
+    </div>
+      <div class="eat-group" data-faixa="barato">
+        <div class="eat-group-head barato"><h3><span class="sign">$</span> Barato</h3><small>até uns R$ 40 por pessoa · 6 lugares</small></div>
+        <article class="eat barato">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Saboretto Self-Service</h3>
+              <span class="eat-kind">Buffet livre com 2 carnes</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">R$ 24,90 o buffet livre com dois pedaços de carne (aprox., avaliação no Google)</p>
+          <div class="eat-facts">
+            <span>⭐ 4,4 <small>(598)</small></span>
+            <span>💰 R$ 20–40 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>3 min</b> <small>240 m</small></span>
+            <span class="mv">🚗 <b>6 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 540, Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Saboretto+Self-Service+Rua+do+Imperador%2C+540%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Saboretto+Self-Service%2C+Rua+do+Imperador%2C+540%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat barato">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Obelisco Grill</h3>
+              <span class="eat-kind">Preço fixo com 2 carnes</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Preço fixo com direito a duas carnes. Uma avaliação antiga cita R$ 18; hoje deve estar mais alto</p>
+          <div class="eat-facts">
+            <span>⭐ 4,4 <small>(1,1 mil)</small></span>
+            <span>💰 R$ 20–40 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>3 min</b> <small>200 m</small></span>
+            <span class="mv">🚗 <b>2 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, s/n, Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Obelisco+Grill+Rua+do+Imperador%2C+s%2Fn%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Obelisco+Grill%2C+Rua+do+Imperador%2C+s%2Fn%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat barato">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Imperador Self Service</h3>
+              <span class="eat-kind">Preço fixo com 2 carnes</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Self-service sem balança, preço fixo com duas carnes. R$ 18 numa avaliação de jul/2023</p>
+          <div class="eat-facts">
+            <span>⭐ 4,4 <small>(978)</small></span>
+            <span>💰 R$ 20–40 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>5 min</b> <small>350 m</small></span>
+            <span class="mv">🚗 <b>3 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 375 (sobrado), Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Imperador+Self+Service+Rua+do+Imperador%2C+375+%28sobrado%29%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Imperador+Self+Service%2C+Rua+do+Imperador%2C+375+%28sobrado%29%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat barato">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Rango Kilo</h3>
+              <span class="eat-kind">Self-service por quilo</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">R$ 44,90 o quilo numa avaliação de set/2023 (aprox.)</p>
+          <div class="eat-facts">
+            <span>⭐ 4,5 <small>(743)</small></span>
+            <span>💰 R$ 20–40 <small>por pessoa</small></span>
+            <span>🕒 Seg. a sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>7 min</b> <small>500 m</small></span>
+            <span class="mv">🚗 <b>4 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 956, Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Rango+Kilo+Rua+do+Imperador%2C+956%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Rango+Kilo%2C+Rua+do+Imperador%2C+956%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat barato">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>O Temperado</h3>
+              <span class="eat-kind">Almoço</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">O Google indica R$ 20–40 por pessoa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,5 <small>(481)</small></span>
+            <span>💰 R$ 20–40 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>8 min</b> <small>550 m</small></span>
+            <span class="mv">🚗 <b>6 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 218 (sobrado), Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=O+Temperado+Rua+do+Imperador%2C+218+%28sobrado%29%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=O+Temperado%2C+Rua+do+Imperador%2C+218+%28sobrado%29%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat barato">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Restaurante Barão Gourmet</h3>
+              <span class="eat-kind">Self-service por quilo</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">R$ 64,90 o quilo em dia de semana, segundo uma avaliação (aprox.)</p>
+          <div class="eat-facts">
+            <span>⭐ 4,9 <small>(111)</small></span>
+            <span>💰 R$ 20–40 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 15h30</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>8 min</b> <small>550 m</small></span>
+            <span class="mv">🚗 <b>6 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Shopping D. Pedro II, Rua do Imperador, 288, Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Bar%C3%A3o+Gourmet+Shopping+D.+Pedro+II%2C+Rua+do+Imperador%2C+288%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Restaurante+Bar%C3%A3o+Gourmet%2C+Shopping+D.+Pedro+II%2C+Rua+do+Imperador%2C+288%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+      </div>
+      <div class="eat-group" data-faixa="medio">
+        <div class="eat-group-head medio"><h3><span class="sign">$$</span> Intermediário</h3><small>de R$ 40 a R$ 100 por pessoa · 6 lugares</small></div>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Soberano Grill</h3>
+              <span class="eat-kind">Self-service sem balança</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Self-service a preço fixo. O Google indica R$ 80–100 por pessoa; confirme no caixa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,3 <small>(1,8 mil)</small></span>
+            <span>💰 R$ 80–100 <small>por pessoa</small></span>
+            <span>🕒 Sáb. almoço e jantar (confirme)</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>3 min</b> <small>230 m</small></span>
+            <span class="mv">🚗 <b>2 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">R. Nilo Peçanha, 23, Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Soberano+Grill+R.+Nilo+Pe%C3%A7anha%2C+23%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Soberano+Grill%2C+R.+Nilo+Pe%C3%A7anha%2C+23%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Casa D&#x27;Angelo</h3>
+              <span class="eat-kind">À la carte</span>
+            </div>
+            <span class="eat-tag">No roteiro</span>
+          </div>
+          <p class="eat-price">O Google indica R$ 60–140 por pessoa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,2 <small>(7,1 mil)</small></span>
+            <span>💰 R$ 60–140 <small>por pessoa</small></span>
+            <span>🕒 Almoço do roteiro (13h)</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>4 min</b> <small>240 m</small></span>
+            <span class="mv">🚗 <b>2 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 700, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/casa.dangelo/" target="_blank" rel="noopener">📷 @casa.dangelo</a><a class="pill" href="#r-dangelo">📖 Fotos do cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Tradição Imperial (Gelli)</h3>
+              <span class="eat-kind">Self-service por quilo</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Buffet por quilo com comida mineira, sushi e churrasco</p>
+          <div class="eat-facts">
+            <span>⭐ 4,8 <small>(6 mil)</small></span>
+            <span>💰 R$ 40–60 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>5 min</b> <small>350 m</small></span>
+            <span class="mv">🚗 <b>4 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">R. Dezesseis de Março, 155, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/tradicaoimperialpetropolis/" target="_blank" rel="noopener">📷 @tradicaoimperialpetropolis</a><a class="pill" href="https://tradicaoimperial.com/" target="_blank" rel="noopener">📖 Site</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Tradi%C3%A7%C3%A3o+Imperial+%28Gelli%29%2C+R.+Dezesseis+de+Mar%C3%A7o%2C+155%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Tradição Imperial (Imperador)</h3>
+              <span class="eat-kind">Self-service por quilo</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Buffet por quilo com mais de 80 opções: mineira, sushi e churrasco</p>
+          <div class="eat-facts">
+            <span>⭐ 4,7 <small>(5 mil)</small></span>
+            <span>💰 R$ 40–60 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>9 min</b> <small>650 m</small></span>
+            <span class="mv">🚗 <b>6 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 148, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/tradicaoimperialpetropolis/" target="_blank" rel="noopener">📷 @tradicaoimperialpetropolis</a><a class="pill" href="https://tradicaoimperial.com/" target="_blank" rel="noopener">📖 Site</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Tradi%C3%A7%C3%A3o+Imperial+%28Imperador%29%2C+Rua+do+Imperador%2C+148%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Casa Pellegrini</h3>
+              <span class="eat-kind">À la carte</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">O Google indica R$ 40–80 por pessoa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,7 <small>(5,9 mil)</small></span>
+            <span>💰 R$ 40–80 <small>por pessoa</small></span>
+            <span>🕒 Todos os dias, 7h30 até meia-noite (aprox.)</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>11 min</b> <small>750 m</small></span>
+            <span class="mv">🚗 <b>3 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
+          </div>
+          <p class="eat-addr">R. Treze de Maio, 184, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/casapellegrini/" target="_blank" rel="noopener">📷 @casapellegrini</a><a class="pill" href="https://casapellegrini.com.br/cardapio" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Casa+Pellegrini%2C+R.+Treze+de+Maio%2C+184%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Massas Luigi</h3>
+              <span class="eat-kind">À la carte e rodízio de massas</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">O Google indica R$ 60–140 por pessoa. O rodízio é só às quintas e domingos</p>
+          <div class="eat-facts">
+            <span>⭐ 4,1 <small>(5,5 mil)</small></span>
+            <span>💰 R$ 60–140 <small>por pessoa</small></span>
+            <span>🕒 Ter. a dom. 12h às 22h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>14 min</b> <small>1,0 km</small></span>
+            <span class="mv">🚗 <b>5 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
+          </div>
+          <p class="eat-addr">Praça Rui Barbosa, 185, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/massasluigi/" target="_blank" rel="noopener">📷 @massasluigi</a><a class="pill" href="https://www.massasluigi.com.br/" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Massas+Luigi%2C+Pra%C3%A7a+Rui+Barbosa%2C+185%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+      </div>
+      <div class="eat-group" data-faixa="caro">
+        <div class="eat-group-head caro"><h3><span class="sign">$$$</span> Caro</h3><small>a partir de R$ 100 por pessoa · 4 lugares</small></div>
+        <article class="eat caro">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Restaurante do Ton</h3>
+              <span class="eat-kind">À la carte</span>
+            </div>
+            <span class="eat-tag">No roteiro</span>
+          </div>
+          <p class="eat-price">O Google indica R$ 60–160 por pessoa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,5 <small>(2,3 mil)</small></span>
+            <span>💰 R$ 60–160 <small>por pessoa</small></span>
+            <span>🕒 Almoço do roteiro (12h)</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>2 min</b> <small>140 m</small></span>
+            <span class="mv">🚗 <b>1 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">R. da Imperatriz, 242, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/restaurantedoton/" target="_blank" rel="noopener">📷 @restaurantedoton</a><a class="pill" href="https://cardapio.browniedoton.com.br/restaurante-do-ton" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat caro">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Churrascaria Majórica</h3>
+              <span class="eat-kind">Churrasco à la carte, desde 1961</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Cerca de R$ 90–150 por pessoa; uma avaliação cita R$ 100 por pessoa com bebida</p>
+          <div class="eat-facts">
+            <span>⭐ 4,6 <small>(3,2 mil)</small></span>
+            <span>💰 R$ 90–150 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h45 às 23h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>5 min</b> <small>300 m</small></span>
+            <span class="mv">🚗 <b>2 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 754, Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Churrascaria+Maj%C3%B3rica+Rua+do+Imperador%2C+754%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><a class="pill" href="https://linktr.ee/majoricapetropolis" target="_blank" rel="noopener">📖 Cardápio e links</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Churrascaria+Maj%C3%B3rica%2C+Rua+do+Imperador%2C+754%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat caro">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Imperatriz Leopoldina</h3>
+              <span class="eat-kind">Restaurante do Hotel Solar do Império</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">O Google indica R$ 100–200 por pessoa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,6 <small>(1,2 mil)</small></span>
+            <span>💰 R$ 100–200 <small>por pessoa</small></span>
+            <span>🕒 Confirme o horário no hotel</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>13 min</b> <small>900 m</small></span>
+            <span class="mv">🚗 <b>3 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
+          </div>
+          <p class="eat-addr">Av. Koeler, 376, Centro Histórico</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/hotelsolardoimperio/" target="_blank" rel="noopener">📷 @hotelsolardoimperio</a><a class="pill" href="https://solardoimperio.com.br/gastronomia/" target="_blank" rel="noopener">📖 Gastronomia</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Imperatriz+Leopoldina%2C+Av.+Koeler%2C+376%2C+Centro+Hist%C3%B3rico%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat caro">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Cantina Giulietta</h3>
+              <span class="eat-kind">Cantina italiana</span>
+            </div>
+            <span class="eat-tag">No roteiro</span>
+          </div>
+          <p class="eat-price">O Google indica R$ 80–200 por pessoa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,7 <small>(3,8 mil)</small></span>
+            <span>💰 R$ 80–200 <small>por pessoa</small></span>
+            <span>🕒 Jantar do roteiro (19h)</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv">🚶 <b>17 min</b> <small>1,2 km</small></span>
+            <span class="mv">🚗 <b>7 min</b></span>
+            <span class="verdict carro">🚗 Melhor de carro</span>
+          </div>
+          <p class="eat-addr">R. Alfredo Pachá, 88, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/cantinagiulietta/" target="_blank" rel="noopener">📷 @cantinagiulietta</a><a class="pill" href="#r-giulietta">📖 Fotos do cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+      </div>
+  </section>
+
   <footer>
     Bom passeio! 🎄 Horários e preços podem mudar, então vale confirmar antes de sair.
   </footer>
@@ -849,6 +1263,7 @@
     <a class="tab on" href="#roteiro" data-sec="roteiro"><span class="ico" aria-hidden="true">🗓️</span>Roteiro</a>
     <button class="tab" type="button" id="tab-agora"><span class="ico" aria-hidden="true">📍</span><span id="tab-agora-label">Agora</span></button>
     <a class="tab" href="#restaurantes" data-sec="restaurantes"><span class="ico" aria-hidden="true">🍽️</span>Restaurantes</a>
+    <a class="tab" href="#comer" data-sec="comer"><span class="ico" aria-hidden="true">💰</span>Onde comer</a>
   </div>
 </nav>
 
@@ -974,6 +1389,10 @@
       alvo = stops[0];
     }
     tab.addEventListener('click', function () {
+      if (document.body.classList.contains('v-comer')) {
+        history.replaceState(null, '', '#roteiro');
+        document.body.classList.remove('v-comer');
+      }
       alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   })();
@@ -1155,6 +1574,44 @@
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { estado = ler(); render(); } });
 
     render();
+  })();
+
+
+  // ===== ABA "ONDE COMER" =====
+  (function () {
+    var secLinks = document.querySelectorAll('[data-sec]');
+    function marcar(id) {
+      secLinks.forEach(function (l) { l.classList.toggle('on', l.getAttribute('data-sec') === id); });
+    }
+    function aplicar(scroll) {
+      var comer = location.hash === '#comer';
+      document.body.classList.toggle('v-comer', comer);
+      if (comer) {
+        marcar('comer');
+        if (scroll) window.scrollTo({ top: document.querySelector('.segmented').offsetTop - 60, behavior: 'smooth' });
+      } else if (scroll && location.hash) {
+        var alvo = document.getElementById(location.hash.slice(1));
+        if (alvo) { marcar(location.hash.slice(1)); alvo.scrollIntoView({ behavior: 'smooth' }); }
+      }
+    }
+    window.addEventListener('hashchange', function () { aplicar(true); });
+    aplicar(false);
+    if (location.hash === '#comer') window.scrollTo(0, 0);
+    // Volta para o roteiro quando tocar em "Fotos do cardápio" (links #r-...)
+    document.querySelectorAll('#comer a[href^="#r-"]').forEach(function (a) {
+      a.addEventListener('click', function () { document.body.classList.remove('v-comer'); });
+    });
+    // Filtros por faixa de preço
+    var filtros = document.querySelectorAll('.filter');
+    filtros.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        filtros.forEach(function (x) { x.classList.toggle('on', x === b); });
+        document.querySelectorAll('.eat-group').forEach(function (g) {
+          g.hidden = f !== 'todos' && g.getAttribute('data-faixa') !== f;
+        });
+      });
+    });
   })();
 
   // Carrega o script oficial do Instagram só se houver algum post incorporado.
