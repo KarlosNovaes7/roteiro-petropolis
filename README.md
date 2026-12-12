@@ -15,7 +15,7 @@ Qualquer mudança enviada para a `main` atualiza o site em um ou dois minutos.
 
 ## Fotos dos restaurantes
 
-- **Imperatriz Leopoldina**: foto do salão publicada no site do Hotel Solar do Império.
+- **Imperatriz Leopoldina**: foto do salão publicada no site do Hotel Solar do Império, guardada em `fotos/imperatriz-salao.jpg` (o site do hotel não deixa usar a imagem direto de lá).
 - **Casa D'Angelo**: post do próprio @casa.dangelo de 9 nov 2026, incorporado com o embed oficial do Instagram.
 - **Cantina Giulietta**: post da própria @cantinagiulietta de 2 dez 2026, incorporado do mesmo jeito.
 
