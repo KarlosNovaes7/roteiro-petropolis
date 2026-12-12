@@ -231,6 +231,12 @@
       min-height: 40px; padding: 6px 0; border-bottom: .5px solid var(--sep);
     }
     .leg-row:last-of-type { border-bottom: 0; }
+    .fromcat-box { display: flex; flex-direction: column; gap: 4px; margin: 2px 0 10px; }
+    .fromcat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 8px 12px; border-radius: 12px; background: var(--fill); color: var(--ink); text-decoration: none; font-size: 14px; min-height: 40px; }
+    .fromcat .fc-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .02em; }
+    .fromcat .fc-label { font-weight: 600; }
+    .fromcat .fc-val b { font-weight: 700; }
+    .fromcat .chev { margin-left: auto; color: var(--muted); }
     .leg-label { font-weight: 600; min-width: 72px; }
     .leg-walk b { font-weight: 700; }
     .leg-car { color: var(--muted); }
@@ -451,6 +457,7 @@
     .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 14px; position: sticky; top: calc(env(safe-area-inset-top) + 48px); z-index: 5; padding: 6px 0; background: var(--bg); }
     .filter { border: 0; font-family: inherit; font-size: 13px; font-weight: 600; min-height: 38px; border-radius: 999px; background: var(--fill); color: var(--ink); cursor: pointer; padding: 0 6px; }
     .filter.on { background: var(--ink); color: var(--bg); }
+    .mv-from { font-size: 12px; font-weight: 600; color: var(--muted); align-self: center; }
     .eat-group { margin-bottom: 22px; }
     .eat-group[hidden] { display: none; }
     .eat-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 4px; margin: 4px 0 10px; }
@@ -531,7 +538,7 @@
       <h2>Roteiro</h2>
       <small>11 paradas</small>
     </div>
-    <p class="section-note">Entre as paradas está o trajeto, com distância e tempo a pé e de carro. Toque num trajeto para abrir no Google Maps. Todos os trechos são planos. Tempos do Google Maps, consultados em 11/12; no sábado o trânsito pode estar mais lento.</p>
+    <p class="section-note">Entre as paradas está o trajeto, com distância e tempo a pé e de carro. Toque num trajeto para abrir no Google Maps. Todos os trechos são planos. Tempos do Google Maps, consultados em 11/12; no sábado o trânsito pode estar mais lento. Em cada parada, a linha “Da Catedral” mostra o tempo a pé e de carro saindo da Catedral São Pedro de Alcântara (Google Maps, 12/12, com o trânsito de sábado).</p>
 
     <ol class="timeline">
 
@@ -569,6 +576,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-val">🚶 <b>8 min</b> · 550 m</span><span class="fc-val">🚗 6 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <div class="chips"><span class="chip">R$10 · dinheiro ou PIX</span><span class="chip warn">Comprar ingresso do Som e Luz</span></div>
           <ul class="notes"><li>Talvez não dê tempo de ver o espetáculo “Som e Luz”</li></ul>
           <div class="actions"><a class="pill" href="https://museuimperial.museus.gov.br/organize-sua-visita/" target="_blank" rel="noopener">🎟️ Bilheteria</a><a class="pill" href="https://museuimperial.museus.gov.br/museu-imperial-retoma-espetaculo-som-e-luz-no-dia-5-de-novembro/" target="_blank" rel="noopener">✨ Espetáculo Som e Luz</a></div>
@@ -596,6 +604,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-label">Ton</span><span class="fc-val">🚶 <b>6 min</b> · 400 m</span><span class="fc-val">🚗 5 min</span><span class="chev" aria-hidden="true">›</span></a><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-label">D’Angelo</span><span class="fc-val">🚶 <b>11 min</b> · 800 m</span><span class="fc-val">🚗 6 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <ul class="notes"><li><b>Restaurante do Ton</b>: $$$$$$ · lugar instagramável</li><li><b>Casa D’Angelo</b>: $$$ · mais em conta</li></ul>
           <div class="actions"><a class="pill" href="#restaurantes">Ver os restaurantes</a></div>
           <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
@@ -622,6 +631,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+Liberdade%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-val">🚶 <b>12 min</b> · 850 m</span><span class="fc-val">🚗 6 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <div class="chips"><span class="chip">Praça da Liberdade</span></div>
           <ul class="notes"><li>Feirinha de rua na praça com produtos para turista, principalmente roupas</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/feiraerrejota/" target="_blank" rel="noopener">📷 @feiraerrejota</a></div>
@@ -647,6 +657,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Casa+de+Santos+Dumont%2C+R.+do+Encanto%2C+22%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-val">🚶 <b>14 min</b> · 1,0 km</span><span class="fc-val">🚗 7 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <ul class="notes"><li>Você toparia ir de novo?</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/casasantosdumont/" target="_blank" rel="noopener">📷 @casasantosdumont</a></div>
           <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
@@ -673,6 +684,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Rua+Dezesseis+de+Mar%C3%A7o%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-val">🚶 <b>13 min</b> · 900 m</span><span class="fc-val">🚗 7 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <ul class="notes"><li>Rua decorada com decorações de Natal + pessoas vestidas com roupas natalinas</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/rua16demarco" target="_blank" rel="noopener">📷 @rua16demarco</a></div>
           <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
@@ -696,6 +708,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Pra%C3%A7a+da+%C3%81guia%2C+Pra%C3%A7a+Visconde+de+Mau%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-val">🚶 <b>7 min</b> · 450 m</span><span class="fc-val">🚗 4 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <ul class="notes"><li>Natal Cervejeiro: mais uma feira com comida e artigos locais, mas com foco gastronômico em culinária alemã</li></ul>
           <div class="actions"><a class="pill" href="https://www.instagram.com/feiradeguste" target="_blank" rel="noopener">📷 @feiradeguste</a></div>
           <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
@@ -720,6 +733,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-val">🚶 <b>10 min</b> · 700 m</span><span class="fc-val">🚗 5 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <div class="chips"><span class="chip ok">Grátis</span></div>
           <div class="actions"><a class="pill" href="https://www.instagram.com/natal_imperial/" target="_blank" rel="noopener">📷 @natal_imperial</a></div>
           <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
@@ -744,6 +758,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-val">🚶 <b>12 min</b> · 850 m</span><span class="fc-val">🚗 5 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <ul class="notes"><li>Mais caro que o D’Angelo, mas um pouco mais barato que o Ton</li></ul>
           <div class="actions"><a class="pill" href="#r-giulietta">Ver o restaurante</a></div>
           <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
@@ -770,6 +785,7 @@
             </div>
             <span class="badge" hidden></span>
           </div>
+          <div class="fromcat-box"><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Pal%C3%A1cio+de+Cristal%2C+R.+Alfredo+Pach%C3%A1%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-label">Camerata</span><span class="fc-val">🚶 <b>10 min</b> · 700 m</span><span class="fc-val">🚗 5 min</span><span class="chev" aria-hidden="true">›</span></a><a class="fromcat" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener"><span class="fc-head">⛪ Da Catedral</span><span class="fc-label">Som e Luz</span><span class="fc-val">🚶 <b>8 min</b> · 550 m</span><span class="fc-val">🚗 6 min</span><span class="chev" aria-hidden="true">›</span></a></div>
           <div class="chips"><span class="chip ok">Camerata: grátis</span><span class="chip">Som e Luz: R$20</span></div>
           <button class="check" type="button" aria-pressed="false"><span class="check-ico" aria-hidden="true">✓</span><span class="check-txt">Estive aqui</span></button>
         </div>
@@ -892,7 +908,7 @@
       <h2>Onde comer</h2>
       <small>16 lugares no centro</small>
     </div>
-    <p class="section-note">Restaurantes do centro em três faixas de preço, com self-services por quilo e de preço fixo com duas carnes. O tempo é a pé e de carro saindo do Museu Imperial, pelo Google Maps. Preços e horários do Google e de avaliações, conferidos em 11/12/2026; os de avaliações são aproximados e podem ter subido. No sábado antes do Natal o centro costuma lotar, então de carro conte também o tempo de achar vaga.</p>
+    <p class="section-note">Restaurantes do centro em três faixas de preço, com self-services por quilo e de preço fixo com duas carnes. O tempo é a pé e de carro saindo da Catedral São Pedro de Alcântara, pelo Google Maps em 12/12/2026 (de carro, com o trânsito de sábado). Preços e horários do Google e de avaliações, conferidos em 11/12/2026; os de avaliações são aproximados e podem ter subido. No sábado antes do Natal o centro costuma lotar, então de carro conte também o tempo de achar vaga.</p>
     <div class="filters" role="group" aria-label="Filtrar por preço">
       <button type="button" class="filter on" data-f="todos">Todos</button>
       <button type="button" class="filter" data-f="barato">$ Barato</button>
@@ -916,12 +932,13 @@
             <span>🕒 Sáb. 11h às 16h</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>3 min</b> <small>240 m</small></span>
-            <span class="mv">🚗 <b>6 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>11 min</b> <small>800 m</small></span>
+            <span class="mv">🚗 <b>7 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
           <p class="eat-addr">Rua do Imperador, 540, Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Saboretto+Self-Service+Rua+do+Imperador%2C+540%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Saboretto+Self-Service%2C+Rua+do+Imperador%2C+540%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Saboretto+Self-Service+Rua+do+Imperador%2C+540%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Saboretto+Self-Service%2C+Rua+do+Imperador%2C+540%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat barato">
           <div class="eat-top">
@@ -938,12 +955,13 @@
             <span>🕒 Sáb. 11h às 16h</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>3 min</b> <small>200 m</small></span>
-            <span class="mv">🚗 <b>2 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>11 min</b> <small>750 m</small></span>
+            <span class="mv">🚗 <b>6 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
           <p class="eat-addr">Rua do Imperador, s/n, Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Obelisco+Grill+Rua+do+Imperador%2C+s%2Fn%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Obelisco+Grill%2C+Rua+do+Imperador%2C+s%2Fn%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Obelisco+Grill+Rua+do+Imperador%2C+s%2Fn%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Obelisco+Grill%2C+Rua+do+Imperador%2C+s%2Fn%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat barato">
           <div class="eat-top">
@@ -960,12 +978,13 @@
             <span>🕒 Sáb. 11h às 16h</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>5 min</b> <small>350 m</small></span>
-            <span class="mv">🚗 <b>3 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>13 min</b> <small>900 m</small></span>
+            <span class="mv">🚗 <b>7 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
           <p class="eat-addr">Rua do Imperador, 375 (sobrado), Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Imperador+Self+Service+Rua+do+Imperador%2C+375+%28sobrado%29%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Imperador+Self+Service%2C+Rua+do+Imperador%2C+375+%28sobrado%29%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Imperador+Self+Service+Rua+do+Imperador%2C+375+%28sobrado%29%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Imperador+Self+Service%2C+Rua+do+Imperador%2C+375+%28sobrado%29%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat barato">
           <div class="eat-top">
@@ -982,12 +1001,13 @@
             <span>🕒 Seg. a sáb. 11h às 16h</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>7 min</b> <small>500 m</small></span>
-            <span class="mv">🚗 <b>4 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>15 min</b> <small>1,1 km</small></span>
+            <span class="mv">🚗 <b>8 min</b></span>
+            <span class="verdict carro">🚗 Melhor de carro</span>
           </div>
           <p class="eat-addr">Rua do Imperador, 956, Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Rango+Kilo+Rua+do+Imperador%2C+956%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Rango+Kilo%2C+Rua+do+Imperador%2C+956%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Rango+Kilo+Rua+do+Imperador%2C+956%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Rango+Kilo%2C+Rua+do+Imperador%2C+956%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat barato">
           <div class="eat-top">
@@ -1004,12 +1024,13 @@
             <span>🕒 Sáb. 11h às 16h</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>8 min</b> <small>550 m</small></span>
-            <span class="mv">🚗 <b>6 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>15 min</b> <small>1,1 km</small></span>
+            <span class="mv">🚗 <b>10 min</b></span>
+            <span class="verdict carro">🚗 Melhor de carro</span>
           </div>
           <p class="eat-addr">Rua do Imperador, 218 (sobrado), Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=O+Temperado+Rua+do+Imperador%2C+218+%28sobrado%29%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=O+Temperado%2C+Rua+do+Imperador%2C+218+%28sobrado%29%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=O+Temperado+Rua+do+Imperador%2C+218+%28sobrado%29%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=O+Temperado%2C+Rua+do+Imperador%2C+218+%28sobrado%29%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat barato">
           <div class="eat-top">
@@ -1026,16 +1047,40 @@
             <span>🕒 Sáb. 11h às 15h30</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>8 min</b> <small>550 m</small></span>
-            <span class="mv">🚗 <b>6 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>16 min</b> <small>1,1 km</small></span>
+            <span class="mv">🚗 <b>8 min</b></span>
+            <span class="verdict carro">🚗 Melhor de carro</span>
           </div>
           <p class="eat-addr">Shopping D. Pedro II, Rua do Imperador, 288, Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Bar%C3%A3o+Gourmet+Shopping+D.+Pedro+II%2C+Rua+do+Imperador%2C+288%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Restaurante+Bar%C3%A3o+Gourmet%2C+Shopping+D.+Pedro+II%2C+Rua+do+Imperador%2C+288%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurante+Bar%C3%A3o+Gourmet+Shopping+D.+Pedro+II%2C+Rua+do+Imperador%2C+288%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Restaurante+Bar%C3%A3o+Gourmet%2C+Shopping+D.+Pedro+II%2C+Rua+do+Imperador%2C+288%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
       </div>
       <div class="eat-group" data-faixa="medio">
         <div class="eat-group-head medio"><h3><span class="sign">$$</span> Intermediário</h3><small>de R$ 40 a R$ 100 por pessoa · 6 lugares</small></div>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Casa Pellegrini</h3>
+              <span class="eat-kind">À la carte</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">O Google indica R$ 40–80 por pessoa</p>
+          <div class="eat-facts">
+            <span>⭐ 4,7 <small>(5,9 mil)</small></span>
+            <span>💰 R$ 40–80 <small>por pessoa</small></span>
+            <span>🕒 Todos os dias, 7h30 até meia-noite (aprox.)</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>6 min</b> <small>400 m</small></span>
+            <span class="mv">🚗 <b>4 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
+          </div>
+          <p class="eat-addr">R. Treze de Maio, 184, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/casapellegrini/" target="_blank" rel="noopener">📷 @casapellegrini</a><a class="pill" href="https://casapellegrini.com.br/cardapio" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Casa+Pellegrini%2C+R.+Treze+de+Maio%2C+184%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
         <article class="eat medio">
           <div class="eat-top">
             <div class="eat-name">
@@ -1051,12 +1096,13 @@
             <span>🕒 Sáb. almoço e jantar (confirme)</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>3 min</b> <small>230 m</small></span>
-            <span class="mv">🚗 <b>2 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>11 min</b> <small>800 m</small></span>
+            <span class="mv">🚗 <b>6 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
           <p class="eat-addr">R. Nilo Peçanha, 23, Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Soberano+Grill+R.+Nilo+Pe%C3%A7anha%2C+23%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Soberano+Grill%2C+R.+Nilo+Pe%C3%A7anha%2C+23%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Soberano+Grill+R.+Nilo+Pe%C3%A7anha%2C+23%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><span class="pill off">📖 Buffet muda todo dia</span><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Soberano+Grill%2C+R.+Nilo+Pe%C3%A7anha%2C+23%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat medio">
           <div class="eat-top">
@@ -1073,12 +1119,13 @@
             <span>🕒 Almoço do roteiro (13h)</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>4 min</b> <small>240 m</small></span>
-            <span class="mv">🚗 <b>2 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>11 min</b> <small>800 m</small></span>
+            <span class="mv">🚗 <b>6 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
           <p class="eat-addr">Rua do Imperador, 700, Centro</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/casa.dangelo/" target="_blank" rel="noopener">📷 @casa.dangelo</a><a class="pill" href="#r-dangelo">📖 Fotos do cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/casa.dangelo/" target="_blank" rel="noopener">📷 @casa.dangelo</a><a class="pill" href="#r-dangelo">📖 Fotos do cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Casa+D%27Angelo%2C+Rua+do+Imperador%2C+700%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat medio">
           <div class="eat-top">
@@ -1095,56 +1142,13 @@
             <span>🕒 Sáb. 11h às 16h</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>5 min</b> <small>350 m</small></span>
-            <span class="mv">🚗 <b>4 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
-          </div>
-          <p class="eat-addr">R. Dezesseis de Março, 155, Centro</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/tradicaoimperialpetropolis/" target="_blank" rel="noopener">📷 @tradicaoimperialpetropolis</a><a class="pill" href="https://tradicaoimperial.com/" target="_blank" rel="noopener">📖 Site</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Tradi%C3%A7%C3%A3o+Imperial+%28Gelli%29%2C+R.+Dezesseis+de+Mar%C3%A7o%2C+155%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
-        </article>
-        <article class="eat medio">
-          <div class="eat-top">
-            <div class="eat-name">
-              <h3>Tradição Imperial (Imperador)</h3>
-              <span class="eat-kind">Self-service por quilo</span>
-            </div>
-            
-          </div>
-          <p class="eat-price">Buffet por quilo com mais de 80 opções: mineira, sushi e churrasco</p>
-          <div class="eat-facts">
-            <span>⭐ 4,7 <small>(5 mil)</small></span>
-            <span>💰 R$ 40–60 <small>por pessoa</small></span>
-            <span>🕒 Sáb. 11h às 16h</span>
-          </div>
-          <div class="eat-move">
-            <span class="mv">🚶 <b>9 min</b> <small>650 m</small></span>
-            <span class="mv">🚗 <b>6 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
-          </div>
-          <p class="eat-addr">Rua do Imperador, 148, Centro</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/tradicaoimperialpetropolis/" target="_blank" rel="noopener">📷 @tradicaoimperialpetropolis</a><a class="pill" href="https://tradicaoimperial.com/" target="_blank" rel="noopener">📖 Site</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Tradi%C3%A7%C3%A3o+Imperial+%28Imperador%29%2C+Rua+do+Imperador%2C+148%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
-        </article>
-        <article class="eat medio">
-          <div class="eat-top">
-            <div class="eat-name">
-              <h3>Casa Pellegrini</h3>
-              <span class="eat-kind">À la carte</span>
-            </div>
-            
-          </div>
-          <p class="eat-price">O Google indica R$ 40–80 por pessoa</p>
-          <div class="eat-facts">
-            <span>⭐ 4,7 <small>(5,9 mil)</small></span>
-            <span>💰 R$ 40–80 <small>por pessoa</small></span>
-            <span>🕒 Todos os dias, 7h30 até meia-noite (aprox.)</span>
-          </div>
-          <div class="eat-move">
-            <span class="mv">🚶 <b>11 min</b> <small>750 m</small></span>
-            <span class="mv">🚗 <b>3 min</b></span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>13 min</b> <small>900 m</small></span>
+            <span class="mv">🚗 <b>7 min</b></span>
             <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
-          <p class="eat-addr">R. Treze de Maio, 184, Centro</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/casapellegrini/" target="_blank" rel="noopener">📷 @casapellegrini</a><a class="pill" href="https://casapellegrini.com.br/cardapio" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Casa+Pellegrini%2C+R.+Treze+de+Maio%2C+184%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <p class="eat-addr">R. Dezesseis de Março, 155, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/tradicaoimperialpetropolis/" target="_blank" rel="noopener">📷 @tradicaoimperialpetropolis</a><a class="pill" href="https://tradicaoimperial.com/" target="_blank" rel="noopener">📖 Site</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Tradi%C3%A7%C3%A3o+Imperial+%28Gelli%29%2C+R.+Dezesseis+de+Mar%C3%A7o%2C+155%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat medio">
           <div class="eat-top">
@@ -1161,12 +1165,36 @@
             <span>🕒 Ter. a dom. 12h às 22h</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>14 min</b> <small>1,0 km</small></span>
-            <span class="mv">🚗 <b>5 min</b></span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>13 min</b> <small>850 m</small></span>
+            <span class="mv">🚗 <b>9 min</b></span>
             <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
           <p class="eat-addr">Praça Rui Barbosa, 185, Centro</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/massasluigi/" target="_blank" rel="noopener">📷 @massasluigi</a><a class="pill" href="https://www.massasluigi.com.br/" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Massas+Luigi%2C+Pra%C3%A7a+Rui+Barbosa%2C+185%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/massasluigi/" target="_blank" rel="noopener">📷 @massasluigi</a><a class="pill" href="https://www.massasluigi.com.br/" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Massas+Luigi%2C+Pra%C3%A7a+Rui+Barbosa%2C+185%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat medio">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Tradição Imperial (Imperador)</h3>
+              <span class="eat-kind">Self-service por quilo</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Buffet por quilo com mais de 80 opções: mineira, sushi e churrasco</p>
+          <div class="eat-facts">
+            <span>⭐ 4,7 <small>(5 mil)</small></span>
+            <span>💰 R$ 40–60 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h às 16h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>17 min</b> <small>1,2 km</small></span>
+            <span class="mv">🚗 <b>10 min</b></span>
+            <span class="verdict carro">🚗 Melhor de carro</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 148, Centro</p>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/tradicaoimperialpetropolis/" target="_blank" rel="noopener">📷 @tradicaoimperialpetropolis</a><a class="pill" href="https://tradicaoimperial.com/" target="_blank" rel="noopener">📖 Site</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Tradi%C3%A7%C3%A3o+Imperial+%28Imperador%29%2C+Rua+do+Imperador%2C+148%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
       </div>
       <div class="eat-group" data-faixa="caro">
@@ -1186,34 +1214,13 @@
             <span>🕒 Almoço do roteiro (12h)</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>2 min</b> <small>140 m</small></span>
-            <span class="mv">🚗 <b>1 min</b></span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>6 min</b> <small>400 m</small></span>
+            <span class="mv">🚗 <b>5 min</b></span>
             <span class="verdict pe">🚶 Vale ir a pé</span>
           </div>
           <p class="eat-addr">R. da Imperatriz, 242, Centro</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/restaurantedoton/" target="_blank" rel="noopener">📷 @restaurantedoton</a><a class="pill" href="https://cardapio.browniedoton.com.br/restaurante-do-ton" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
-        </article>
-        <article class="eat caro">
-          <div class="eat-top">
-            <div class="eat-name">
-              <h3>Churrascaria Majórica</h3>
-              <span class="eat-kind">Churrasco à la carte, desde 1961</span>
-            </div>
-            
-          </div>
-          <p class="eat-price">Cerca de R$ 90–150 por pessoa; uma avaliação cita R$ 100 por pessoa com bebida</p>
-          <div class="eat-facts">
-            <span>⭐ 4,6 <small>(3,2 mil)</small></span>
-            <span>💰 R$ 90–150 <small>por pessoa</small></span>
-            <span>🕒 Sáb. 11h45 às 23h</span>
-          </div>
-          <div class="eat-move">
-            <span class="mv">🚶 <b>5 min</b> <small>300 m</small></span>
-            <span class="mv">🚗 <b>2 min</b></span>
-            <span class="verdict pe">🚶 Vale ir a pé</span>
-          </div>
-          <p class="eat-addr">Rua do Imperador, 754, Centro</p>
-          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Churrascaria+Maj%C3%B3rica+Rua+do+Imperador%2C+754%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><a class="pill" href="https://linktr.ee/majoricapetropolis" target="_blank" rel="noopener">📖 Cardápio e links</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Churrascaria+Maj%C3%B3rica%2C+Rua+do+Imperador%2C+754%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/restaurantedoton/" target="_blank" rel="noopener">📷 @restaurantedoton</a><a class="pill" href="https://cardapio.browniedoton.com.br/restaurante-do-ton" target="_blank" rel="noopener">📖 Cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Restaurante+do+Ton%2C+R.+da+Imperatriz%2C+242%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat caro">
           <div class="eat-top">
@@ -1230,12 +1237,36 @@
             <span>🕒 Confirme o horário no hotel</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>13 min</b> <small>900 m</small></span>
-            <span class="mv">🚗 <b>3 min</b></span>
-            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>8 min</b> <small>600 m</small></span>
+            <span class="mv">🚗 <b>4 min</b></span>
+            <span class="verdict pe">🚶 Vale ir a pé</span>
           </div>
           <p class="eat-addr">Av. Koeler, 376, Centro Histórico</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/hotelsolardoimperio/" target="_blank" rel="noopener">📷 @hotelsolardoimperio</a><a class="pill" href="https://solardoimperio.com.br/gastronomia/" target="_blank" rel="noopener">📖 Gastronomia</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Imperatriz+Leopoldina%2C+Av.+Koeler%2C+376%2C+Centro+Hist%C3%B3rico%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/hotelsolardoimperio/" target="_blank" rel="noopener">📷 @hotelsolardoimperio</a><a class="pill" href="https://solardoimperio.com.br/gastronomia/" target="_blank" rel="noopener">📖 Gastronomia</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Imperatriz+Leopoldina%2C+Av.+Koeler%2C+376%2C+Centro+Hist%C3%B3rico%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+        </article>
+        <article class="eat caro">
+          <div class="eat-top">
+            <div class="eat-name">
+              <h3>Churrascaria Majórica</h3>
+              <span class="eat-kind">Churrasco à la carte, desde 1961</span>
+            </div>
+            
+          </div>
+          <p class="eat-price">Cerca de R$ 90–150 por pessoa; uma avaliação cita R$ 100 por pessoa com bebida</p>
+          <div class="eat-facts">
+            <span>⭐ 4,6 <small>(3,2 mil)</small></span>
+            <span>💰 R$ 90–150 <small>por pessoa</small></span>
+            <span>🕒 Sáb. 11h45 às 23h</span>
+          </div>
+          <div class="eat-move">
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>12 min</b> <small>850 m</small></span>
+            <span class="mv">🚗 <b>7 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
+          </div>
+          <p class="eat-addr">Rua do Imperador, 754, Centro</p>
+          <div class="actions"><a class="pill" href="https://www.google.com/maps/search/?api=1&amp;query=Churrascaria+Maj%C3%B3rica+Rua+do+Imperador%2C+754%2C+Centro+Petr%C3%B3polis" target="_blank" rel="noopener">📍 Fotos no Google</a><a class="pill" href="https://linktr.ee/majoricapetropolis" target="_blank" rel="noopener">📖 Cardápio e links</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Churrascaria+Maj%C3%B3rica%2C+Rua+do+Imperador%2C+754%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
         <article class="eat caro">
           <div class="eat-top">
@@ -1252,12 +1283,13 @@
             <span>🕒 Jantar do roteiro (19h)</span>
           </div>
           <div class="eat-move">
-            <span class="mv">🚶 <b>17 min</b> <small>1,2 km</small></span>
-            <span class="mv">🚗 <b>7 min</b></span>
-            <span class="verdict carro">🚗 Melhor de carro</span>
+            <span class="mv-from">⛪ Da Catedral</span>
+            <span class="mv">🚶 <b>12 min</b> <small>850 m</small></span>
+            <span class="mv">🚗 <b>5 min</b></span>
+            <span class="verdict talvez">🚶 A pé, ou de carro se chover</span>
           </div>
           <p class="eat-addr">R. Alfredo Pachá, 88, Centro</p>
-          <div class="actions"><a class="pill ig" href="https://www.instagram.com/cantinagiulietta/" target="_blank" rel="noopener">📷 @cantinagiulietta</a><a class="pill" href="#r-giulietta">📖 Fotos do cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Museu+Imperial%2C+R.+da+Imperatriz%2C+220%2C+Petr%C3%B3polis&amp;destination=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
+          <div class="actions"><a class="pill ig" href="https://www.instagram.com/cantinagiulietta/" target="_blank" rel="noopener">📷 @cantinagiulietta</a><a class="pill" href="#r-giulietta">📖 Fotos do cardápio</a><a class="pill primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Catedral+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+R.+S%C3%A3o+Pedro+de+Alc%C3%A2ntara%2C+60%2C+Petr%C3%B3polis&amp;destination=Cantina+Giulietta%2C+R.+Alfredo+Pach%C3%A1%2C+88%2C+Centro%2C+Petr%C3%B3polis&amp;travelmode=walking" target="_blank" rel="noopener">🧭 Rota</a></div>
         </article>
       </div>
   </section>

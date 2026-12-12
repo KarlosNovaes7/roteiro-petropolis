@@ -49,7 +49,7 @@ A aba **Onde comer** lista 16 restaurantes do centro em três faixas de preço:
 - **$$ Intermediário** (R$ 40 a R$ 100): Tradição Imperial, Soberano Grill, Casa Pellegrini, Casa D'Angelo e Massas Luigi.
 - **$$$ Caro** (a partir de R$ 100): Restaurante do Ton, Churrascaria Majórica, Imperatriz Leopoldina e Cantina Giulietta.
 
-Cada cartão mostra preço, nota no Google, horário de sábado, Instagram (quando confirmado), cardápio, tempo a pé e de carro saindo do Museu Imperial e se vale ir a pé. Os botões no topo filtram por faixa.
+Cada cartão mostra preço, nota no Google, horário de sábado, Instagram (quando confirmado), cardápio, tempo a pé e de carro saindo da Catedral São Pedro de Alcântara e se vale ir a pé. Os botões no topo filtram por faixa.
 
 Preços e horários vêm do Google e de avaliações, conferidos em 11/12/2026. Os que vêm de avaliações são aproximados. Para mudar a lista, edite `comer.py` no gerador.
 
@@ -60,6 +60,10 @@ Preços e horários vêm do Google e de avaliações, conferidos em 11/12/2026. 
 - Ao confirmar as 11 paradas, aparece a comemoração de **Passeio completo**.
 - Para desfazer um check, toque nele de novo. O botão **Recomeçar** apaga tudo.
 - Os checks ficam salvos **no próprio celular** (funcionam sem internet e continuam lá ao abrir o site de novo). Cada celular tem os seus.
+
+## Distâncias a partir da Catedral
+
+Cada parada do roteiro tem uma linha "Da Catedral" com o tempo a pé e de carro saindo da Catedral São Pedro de Alcântara (Google Maps, 12/12/2026). Os trajetos entre uma parada e a seguinte continuam mostrando o caminho do passeio. Na aba Onde comer, os tempos também saem da Catedral.
 
 ## Modo claro e escuro
 
