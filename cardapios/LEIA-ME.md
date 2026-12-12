@@ -2,7 +2,7 @@
 
 Coloque as fotos na pasta do restaurante:
 
-- `ton/` – Restaurante do Ton
+- `imperatriz/` – Imperatriz Leopoldina (Hotel Solar do Império)
 - `dangelo/` – Casa D'Angelo
 - `giulietta/` – Cantina Giulietta
 

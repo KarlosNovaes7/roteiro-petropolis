@@ -15,7 +15,7 @@ Qualquer mudança enviada para a `main` atualiza o site em um ou dois minutos.
 
 ## Fotos dos restaurantes
 
-- **Restaurante do Ton**: foto do salão publicada no site do próprio restaurante.
+- **Imperatriz Leopoldina**: foto do salão publicada no site do Hotel Solar do Império.
 - **Casa D'Angelo**: post do próprio @casa.dangelo de 9 nov 2026, incorporado com o embed oficial do Instagram.
 - **Cantina Giulietta**: post da própria @cantinagiulietta de 2 dez 2026, incorporado do mesmo jeito.
 
@@ -37,9 +37,9 @@ Os números vieram do Google Maps, consultado em 11/12/2026. Todos os trechos s�
 
 ## Cardápios
 
-Cada restaurante tem um espaço "Cardápio". Para colocar fotos, envie as imagens (`.jpg`, `.jpeg`, `.png` ou `.webp`) para `cardapios/ton/`, `cardapios/dangelo/` ou `cardapios/giulietta/` pelo **Add file › Upload files** do GitHub. Elas aparecem sozinhas no site em cerca de 1 minuto, em ordem alfabética do nome (use `01.jpg`, `02.jpg`... para escolher a ordem). Não apague o `.gitkeep` de cada pasta.
+Cada restaurante tem um espaço "Cardápio". Para colocar fotos, envie as imagens (`.jpg`, `.jpeg`, `.png` ou `.webp`) para `cardapios/imperatriz/`, `cardapios/dangelo/` ou `cardapios/giulietta/` pelo **Add file › Upload files** do GitHub. Elas aparecem sozinhas no site em cerca de 1 minuto, em ordem alfabética do nome (use `01.jpg`, `02.jpg`... para escolher a ordem). Não apague o `.gitkeep` de cada pasta.
 
-No celular, tocar numa foto abre ela em tela cheia, com zoom. O Restaurante do Ton também tem um link para o cardápio oficial on-line.
+No celular, tocar numa foto abre ela em tela cheia, com zoom. O Imperatriz Leopoldina também tem um link para a página de gastronomia do hotel.
 
 ## Onde comer (segunda aba)
 
